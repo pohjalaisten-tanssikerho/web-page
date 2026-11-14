@@ -1,170 +1,170 @@
 
 # Pohjalaisten tanssikerhon nettisivut
 
-Nettisivut löytyvät osoitteessa https://tanssikerho.pohjalaiset.fi
+Nettisivut löytyvät osoitteesta https://tanssikerho.pohjalaiset.fi
 
-Sisällön tuottajille on oma CMS sivustonsa, missä sisältö voi muokata helposti. CMS on osoitteessa https://forestry.io
+Sisällöntuottajille on oma CMS-sivusto, jossa sisältöä voi muokata helposti. CMS on osoitteessa https://forestry.io
 
-Tarvitset käyttäjätunnuksen ja salasanan, jotta voit muokata sivuja forestry.io:n kautta.
+Sivujen muokkaaminen forestry.io:n kautta vaatii käyttäjätunnuksen ja salasanan.
 
-Sivuja on mahdollista muokata myös versionhallinnan kautta, eli Githubin kautta. Ensisijaisesti kuitenkin suositellaan nettisivujen muokkaamista CMS:n kautta, koska se on helpompaa. Jos tästä huolimatta haluaa muokata sivuja versionhallinan kautta, on täällä kattavat ohjeet siihen.
+Sivuja voi muokata myös versionhallinnan eli GitHubin kautta. Ensisijaisesti suositellaan kuitenkin CMS:n käyttöä, koska se on helpompaa. Tässä dokumentissa on kattavat ohjeet myös versionhallinnan kautta muokkaamiseen.
 
-Sisällön tuottajille riittää, että lukee kohdat "Ohjeet sisällön tuottajille" ja "Tietokantojen muokkaus". Lukemista kannattaa jatkaa vain, jos haluaa syventää tietoa, tai jos on kiinnostunut kehittämään nettisivuja muulla tavalla kuin sisältöä tuottamalla.
+Sisällöntuottajille riittää kohtien ”Ohjeet sisällöntuottajille” ja ”Tietokantojen muokkaus” lukeminen. Loput ohjeet on tarkoitettu niille, jotka haluavat syventää tietojaan tai kehittää nettisivuja muutenkin kuin sisältöä tuottamalla.
 
-## Ohjeet sisällön tuottajille
+## Ohjeet sisällöntuottajille
 
-Suurin osa sivujen sisällöstä löytyy kansiosta [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) ja kansiosta [data](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/data).
+Suurin osa sivujen sisällöstä on kansioissa [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) ja [data](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/data).
 
-Kansiossa `content` tiedostot ovat tyyppiä Markdown. Kansiossa `data` tiedostot ovat tyyppiä JSON. Näiden päätteet ovat .md ja .json.
+Kansion `content` tiedostot ovat Markdown-tiedostoja (pääte .md) ja kansion `data` tiedostot JSON-tiedostoja (pääte .json).
 
-Tiedostot `content`-kansiossa edustavat kirjoitettua tekstiä ja `data` tietokantaa. Voidaan ajatella, että kaikki esseemäinen kirjoitus on `content`-kansiossa ja kaikki listattavat asiat löytyvät `data`-kansiosta.
+Kansion `content` tiedostot sisältävät kirjoitettua tekstiä, ja kansio `data` toimii tietokantana. Yleissääntönä kaikki leipäteksti on `content`-kansiossa ja kaikki listamuotoinen tieto `data`-kansiossa.
 
 ### Sisällön muokkaus
 
-Markdown on helppo tapa kirjoittaa muotoiltua tekstiä. Yleensä idean nappaa pelkästään katsomalla jo kirjoitettuja .md tiedostoja. Tarkempia ohjeita Markdownin kirjoittamiseen voi halutessa lukea sivulta https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
+Markdown on helppo tapa kirjoittaa muotoiltua tekstiä. Sen periaatteen ymmärtää yleensä jo katsomalla valmiita .md-tiedostoja. Tarkemmat ohjeet Markdownin kirjoittamiseen löytyvät sivulta https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet
 
-Eli [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) kansion tiedostoja muokkaamalla päivitetään nettisivujen kirjoitettua (esseemäistä) sisältöä. Ohjeet muokkaukseen:
+Nettisivujen tekstisisältöä päivitetään muokkaamalla kansion [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) tiedostoja. Ohjeet muokkaukseen:
 
-  1. kirjaudu sisään potin tunnareilla \*
-  2. valitse .md tiedosto, jota haluat muokata
-  3. klikkaa kynän kuvaa, joka on auenneen dokumentin oikealla yläpuolella (Edit this file)
-  4. tee haluamasi muokkaus
-  5. kun olet valmis, paina nappulaa "Commit changes" (muut kirjoituskenttälaatikot saavat jäädä tyhjiksi)
+  1. kirjaudu sisään tanssikerhon tunnuksilla \*
+  2. valitse .md-tiedosto, jota haluat muokata
+  3. klikkaa kynän kuvaa avautuneen dokumentin oikeassa yläkulmassa (Edit this file)
+  4. tee haluamasi muutokset
+  5. paina lopuksi painiketta ”Commit changes” (muut tekstikentät voi jättää tyhjiksi)
 
-Muutokset eivät tule suoraan nettisivuille. Kaikki muutokset tarkistetaan ennen julkaisua.
+Muutokset eivät tule suoraan nettisivuille, vaan ne tarkistetaan ennen julkaisua.
 
-\* On mahdollista muokata nettisivuja myös omilla tunnuksilla. Kerro tunnuksesi projektin omistajalle @Gredu , niin sinut voidaan lisätä kehittäjäryhmään, jolloin päivityksesi hyväksytään automaattisesti ilman tarkistusta.
+\* Sivuja voi muokata myös omilla tunnuksilla. Ilmoita tunnuksesi projektin omistajalle @Gredu, niin sinut voidaan lisätä kehittäjäryhmään. Tällöin päivityksesi hyväksytään automaattisesti ilman tarkistusta.
 
-Jokaisen .md tiedoston alussa on kolme viivaa `---`. Älä välitä näistä viivoista tai muuta mitään, mikä on viivojen välissä.
+Jokaisen .md-tiedoston alussa on kolme viivaa `---`. Näistä viivoista ei tarvitse välittää. Älä muuta mitään, mikä on viivojen välissä.
 
-Vinkkinä vielä, kuinka löytää oikea tiedosto sisällön muokkaamiseen. Mene nettisivuille ja katso osoiterivin loppupäätä, esim. jos osoite on: https://tanssikerho.pohjalaiset.fi/blogi/tanssilajit nähdään tästä, että loppupää on `/blogi/tanssilajit`. Tästä voi arvata, että tähän sivuun vaikuttaa tiedosto `/content/blogi/tanssilajit.md`.
+Oikean tiedoston löytää helpoimmin sivun osoitteen perusteella. Jos osoite on esimerkiksi https://tanssikerho.pohjalaiset.fi/blogi/tanssilajit, sen loppuosa on `/blogi/tanssilajit`. Sivun sisältö on tällöin todennäköisesti tiedostossa `/content/blogi/tanssilajit.md`.
 
 ### Tietokantojen muokkaus
 
-Tietokantamainen sisältö löytyy [data](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/data) kansiosta.
+Tietokantamainen sisältö on kansiossa [data](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/data).
 
-Tietokanta on kirjoitettu .json muodossa. Tämänkin kirjoitustavan (syntaksin) ymmärtää yleensä jo vain katsomalla tiedostoa. JSONin kanssa on kuitenkin oltava varovainen, sillä vaikka se on helppo ymmärtää, on se myös helppo kirjoittaa vahingossa väärin. Jos virheestä on epäilys, kopioi koko .json tiedosto sisältö [tarkastajaan](https://jsonlint.com/), joka katsoo mahdolliset kirjoitusvirheet.
+Tietokannat on kirjoitettu JSON-muodossa. Senkin kirjoitustavan (syntaksin) ymmärtää yleensä jo tiedostoa katsomalla. JSONin kanssa on kuitenkin oltava huolellinen, sillä siihen syntyy helposti kirjoitusvirheitä. Jos epäilet virhettä, kopioi .json-tiedoston koko sisältö [tarkistimeen](https://jsonlint.com/), joka näyttää mahdolliset virheet.
 
-Yleinen virhe JSONin kanssa on ylimääräinen pilkku: listan viimeisimpään kohtaan ei tule pilkkua.
+Yleinen virhe JSONissa on ylimääräinen pilkku: listan viimeisen kohdan perään ei tule pilkkua.
 
-Selitys tietokantojen merkityksistä:
+Tietokantojen sisällöt:
 
-  - [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json) - hallituksen jäsenet
-  - [courses.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/courses.json) - kurssiajat ja lajit
-  - [courseMeta.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/courseMeta.json) - kurssien alkamisajat ja loppumisajat, sekä kurssien opettajat
-  - [prices.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/prices.json) - kurssien hinnat
+  - [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json) – hallituksen jäsenet
+  - [courses.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/courses.json) – kurssiajat ja lajit
+  - [courseMeta.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/courseMeta.json) – kurssien alkamis- ja päättymisajat sekä opettajat
+  - [prices.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/prices.json) – kurssien hinnat
 
-On erityisen tärkeää, että päivämääriä muokattaessa pidetään aikaformaatti muodossa `YYYY-MM-DD`. Näin kone ymmärtää tapahtumien keskinäisen suhteen, eli mitkä ovat ennen toisia.
+Päivämääriä muokattaessa on erityisen tärkeää säilyttää muoto `YYYY-MM-DD`. Näin sivusto ymmärtää tapahtumien keskinäisen järjestyksen eli sen, mikä tapahtuu ennen mitäkin.
 
-**Tätä edemmäs ei sisällöntuottajien tarvitse lukea!** Näillä ohjeilla ja omalla päättelykyvyillä pitäisi pärjätä jo aika pitkälle. Seuraavissa aliotsikoissa käydään vähän tarkemmin yleisimmät skenaariot, joita vastaan saattaa tulla.
+**Sisällöntuottajien ei tarvitse lukea tätä pidemmälle.** Yllä olevilla ohjeilla selviää useimmista päivityksistä. Seuraavissa alaluvuissa käydään tarkemmin läpi yleisimmät tilanteet.
 
 #### Tiedotteen muokkaaminen
 
-Tiedote on tiedostossa [content/tiedote.md](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/tiedote.md). Tiedoston alussa on kohta `draft: true | false`. Jos on `true` tiedotus ei ole näkyvillä ja vastaavasti `false` niin tiedote näkyy.
+Tiedote on tiedostossa [content/tiedote.md](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/tiedote.md). Tiedoston alussa on kenttä `draft`, jonka arvo on `true` tai `false`. Arvolla `true` tiedote on piilotettu ja arvolla `false` se näkyy sivuilla.
 
-Tiedote tulee etusivulle ja se on nostettu erittäin näkyvälle paikalle. Tästä syystä tiedotetta kannattaa käyttää ainoastaan tärkeissä asioissa.
+Tiedote näkyy etusivulla erittäin näkyvällä paikalla. Sitä kannattaa siksi käyttää vain tärkeisiin asioihin.
 
 #### Uuden tapahtuman luominen
 
 Uusi tapahtuma luodaan tekemällä uusi tiedosto kansioon [tapahtuma](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/tapahtuma/).
-Helpoin tapa lienee kopioida vanha ja muuttaa meta-tietoja. Meta-tiedot ovat merkkien `---` välissä olevia tietoja.
+Helpointa on kopioida vanha tapahtuma ja muuttaa sen metatietoja. Metatiedot ovat `---`-viivojen välissä.
 
 #### Ilmoittautumislinkin päivittäminen
 
-Ilmoittautumislinkki päivitetään tiedostoon [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Linkki laitetaan kohtaan `signin` ja lainausmerkkien väliin.
+Ilmoittautumislinkki päivitetään tiedostoon [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Linkki kirjoitetaan kenttään `signin` lainausmerkkien väliin.
 
 #### Hallitussivun päivittäminen
 
-Hallituksen jäsenet löytyvät tietokannasta [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json). Kuvan saa henkilölle laittamalla kuvan kansioon [board](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/board) ja viittaamalla siihen kentästä `pictures` board.json tiedostossa. **Kuvan tulee olla kooltaan 214px x 220px tai samassa kuvasuhteessa.**
+Hallituksen jäsenet ovat tietokannassa [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json). Henkilölle lisätään kuva tallentamalla se kansioon [board](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/board) ja viittaamalla siihen board.json-tiedoston kentässä `pictures`. **Kuvan koon tulee olla 214 × 220 px tai kuvasuhteeltaan sama.**
 
-### Monipuolisempaa sisällön esilletuontia
+### Monipuolisempi sisällön esittäminen
 
-Kansio [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) sisältää kaiken esseemäisen kirjoituksen Markdown muodossa. Markdown tiedostoon on mahdollista kirjoittaa sekaan Hugon omia merkintöjä (shortcodes, koodinpätkät). Näiden avulla voi upottaa mm. Youtube- tai Vimeo-videoita tekstiin. Lyhyitä ohjelmapätkiä voi myös tehdä itse tai pyytää, jos on tarve jollekin erikoisemmalle sisällön esilletuomiselle.
+Kansio [content](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/content) sisältää kaiken tekstisisällön Markdown-muodossa. Markdown-tiedostossa voi käyttää myös Hugon lyhytkoodeja (shortcodes). Niiden avulla tekstiin voi upottaa esimerkiksi YouTube- tai Vimeo-videoita. Jos sisällön esittämiseen tarvitaan jotain erikoisempaa, uusia lyhytkoodeja voi tehdä itse tai pyytää.
 
-Ohjeet Hugon omille koodeille [Hugon sivuilta](https://gohugo.io/content-management/shortcodes/).
+Hugon valmiiden lyhytkoodien ohjeet löytyvät [Hugon sivuilta](https://gohugo.io/content-management/shortcodes/).
 
-Esimerkiksi Youtuben upottaminen tapahtuu seuraavasti:
+Esimerkiksi YouTube-video upotetaan seuraavasti:
 ```
 {{< youtube id="GcpiJZKgW8s" class="media">}}
 ```
-On olemassa kuitenkin muutamia itse tehtyjä koodipätkiä, joiden käytöstä ei tietenkään lue mitään Hugon sivuilla. Sisällön tuottajille on olemassa mm. seuraavat koodipätkät:
+Projektissa on lisäksi omia lyhytkoodeja, joita ei ole dokumentoitu Hugon sivuilla. Sisällöntuottajien käytössä ovat muun muassa seuraavat:
 
-  - `{{% address %}}` - lisää Bottan osoitteen
-  - `{{% bank %}}` - lisää pankkitiedot
-  - `{{< footnote >}} tekstiä välissä {{< /footnote >}}` - pienentää välissä olevan tekstin, tarkoitettu alaviitteille
-  - `{{< link facebook|whatsapp|signin >}}` - antaa linkin valitsemalle argumentille
-  - `{{< twoColumnImage imgPlacemenet="left|right" height="n" src="url" >}}` - kuva ja teksti kahdessa sarakkeessa, src osoittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture jossa on `mobile` ja `desktop` kansiot, kummassakin oltava saman nimiset kuvat, height kertoo kuvan korkeuden.
+  - `{{% address %}}` – lisää Bottan osoitteen
+  - `{{% bank %}}` – lisää pankkitiedot
+  - `{{< footnote >}} tekstiä välissä {{< /footnote >}}` – pienentää välissä olevan tekstin; tarkoitettu alaviitteille
+  - `{{< link facebook|whatsapp|signin >}}` – lisää valitun linkin
+  - `{{< twoColumnImage imgPlacement="left|right" height="n" src="url" >}}` – kuva ja teksti kahdessa sarakkeessa. `src` viittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture, jonka alikansioissa `mobile` ja `desktop` on oltava samannimiset kuvat. `height` määrittää kuvan korkeuden.
 
-On tärkeää huomata, että koodipätkien kanssa on käytettävä oikeaa merkkiä: `%` tai `< >`. Merkkki `%` kertoo, että renderöidään, ja `< >`-merkkiyhdistelmässä ei renderöidä Markdownia. Se kumpi valitaan selviää lähinnä vain itse koodia katsomalla tai juurikin tätä dokumenttia lukemalla.
+Lyhytkoodeissa on käytettävä oikeita merkkejä: joko `%` tai `< >`. Merkkiä `%` käytettäessä lyhytkoodin sisältö käsitellään Markdownina, merkkejä `< >` käytettäessä ei. Oikea muoto selviää lähinnä tästä dokumentista tai lyhytkoodin lähdekoodista.
 
-### Yleiset usealla sivulla esiintyvät tiedot
+### Usealla sivulla esiintyvät tiedot
 
-Yleisesti esiintyvät tiedot löytyvät tiedostosta [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Tässä tiedostossa on seuraavat kentät:
+Usealla sivulla toistuvat tiedot ovat tiedostossa [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Tiedostossa on seuraavat kentät:
 
-  - `address` - yhdistyksen osoite
-  - `bank` - pankkitiedot
-  - `links` - yleisesti käytettyjä linkkejä
-    - `signin` - ilmoittautumislinkki
+  - `address` – yhdistyksen osoite
+  - `bank` – pankkitiedot
+  - `links` – yleisesti käytettyjä linkkejä
+    - `signin` – ilmoittautumislinkki
 
-Tiedosto `config/_default/params.yaml` on kirjoitettu YAML kielellä, jonka syntaksi on myös varsin helppo.
+Tiedosto on kirjoitettu YAML-muodossa, jonka syntaksi on myös helppo omaksua.
 
 ## Ohjeet kehittäjille
 
-Sivut on rakennettu Hugolla, joka on staattinen sivugeneraattori. Hugo on hyvin dokumentoitu omilla [kotisivuilla](https://gohugo.io), mutta dokumentaatiosta voi olla vaikea oppia. Alkuun pääsemiseksi kannattaa tutustua Hugon [opetusvideoihin Youtubessa](https://www.youtube.com/watch?v=qtIqKaDlqXo&list=PLLAZ4kZ9dFpOnyRlyS-liKL5ReHDcj4G3).
+Sivut on rakennettu Hugolla, joka on staattinen sivugeneraattori. Hugo on dokumentoitu kattavasti sen [kotisivuilla](https://gohugo.io), mutta pelkän dokumentaation avulla alkuun pääseminen voi olla työlästä. Aloittaa kannattaa Hugon [opetusvideoista YouTubessa](https://www.youtube.com/watch?v=qtIqKaDlqXo&list=PLLAZ4kZ9dFpOnyRlyS-liKL5ReHDcj4G3).
 
-Projekti käyttää [SCSS:ssää](https://sass-lang.com/), joka on CSS esiprosessoija. SASS tiedostot löytyvät kansiosta [assets/sass/](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/assets/sass).
+Projekti käyttää [SCSS:ää](https://sass-lang.com/), joka on CSS-esiprosessori. SCSS-tiedostot ovat kansiossa [assets/sass/](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/assets/sass).
 
-Pyrkimys on, että sivut näyttävät hyviltä 320px ja 1920px (full hd) välillä. Näiden ulkopuolelle kuuluvia laitteita ei tueta.
+Tavoitteena on, että sivut näyttävät hyviltä 320–1920 px (Full HD) leveillä näytöillä. Tätä kapeampia tai leveämpiä näyttöjä ei tueta.
 
 ### Suositeltu tapa kehittää sivuja
 
-Kloonaa projekti paikalliselle koneelle. Hugo pystyy käynnistämään nettisivut paikallisesti omalta koneelta. Paikallisella palvelimella on se etu, että sivuihin tehdyt muutokset näkyvät välittömästi.
+Kloonaa projekti omalle koneellesi. Hugo osaa käynnistää sivut paikallisella palvelimella, jolloin tehdyt muutokset näkyvät välittömästi.
 
-Esimerkiksi jos git ja Hugo on asennettu, voi projektin hakea, ja palvelimen käynnistää seuraavasti:
+Kun Git ja Hugo on asennettu, projektin voi hakea ja palvelimen käynnistää seuraavasti:
 ```bash
 git clone https://github.com/pohjalaisten-tanssikerho/web-page.git
 cd web-page
 hugo server
 ```
-Jos muita palvelimia ei ole ajossa tällä hetkellä, näkyvät sivut osoitteessa http://localhost:1313/tanssikerho
+Jos muita palvelimia ei ole käynnissä, sivut näkyvät osoitteessa http://localhost:1313/tanssikerho
 
-Älä tee muutoksia `public`-kansioon, jonka Hugo rakentaa silloin kun annetaan kmoento `hugo`. `public`-kansio sisältää nettisivujen julkaistavan osan.
+Älä tee muutoksia `public`-kansioon. Hugo rakentaa sen komennolla `hugo`, ja se sisältää sivuston julkaistavan version.
 
-### Shortcodes
+### Lyhytkoodit
 
-Kansiossa [shortcodes](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/layouts/shortcodes) löytyy kasa itse tehtyjä "funktioita" tai koodinpätkiä.
+Projektin omat lyhytkoodit ovat kansiossa [shortcodes](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/layouts/shortcodes).
 
 ### Projektin periaatteita
 
-On muistettava, että sivuja päivittää myös henkilöitä, joilla ei ole ohjelmointitaustaa tai kiinnostusta ohjelmoimiseen. Tämän takia kehittäjän on tehtävä sisällön tuotannosta mahdollisimman yksinkertaista. Olisi hyvä, jos heidän ei tarvitsisi koskaan koskea shortcodeihin tai layoutteihin. Esimerkiksi kaikkialla yleisesti esiintyvä tieto laitetaan tiedostoon `config/_default/params.yaml` ja käytetään shortcodeja niiden hakemiseen. Näin sisällöntuottajan täytyy käsitellä vain `config/_default/params.yaml` tiedostoa, eikä hänen tarvitse koskaan kurkistaa shortcodeihin. Lisäksi tieto pysyy samassa paikassa helposti käsiteltävänä.
+Sivuja päivittävät myös henkilöt, joilla ei ole ohjelmointitaustaa. Sisällön tuottaminen on siksi pidettävä mahdollisimman yksinkertaisena, eikä sisällöntuottajien pitäisi joutua koskemaan lyhytkoodien toteutukseen tai sivupohjiin (layouts). Esimerkiksi usealla sivulla toistuva tieto tallennetaan tiedostoon `config/_default/params.yaml` ja haetaan sieltä lyhytkoodeilla. Näin sisällöntuottajan tarvitsee muokata vain yhtä tiedostoa, ja tieto pysyy yhdessä paikassa helposti ylläpidettävänä.
 
 ### Projektin kieli
 
-Ohjelmoinnissa käytetään englantia, eli muuttajat ja funktioiden nimet englanniksi. Keskustelu voidaan käydä suomeksi tai englanniksi. Git otsikko-kommentit mieluiten englanniksi noudattaen [hyviä kommenttiasu sääntöjä](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53). Lyhyesti samat ohjeet:
+Koodi kirjoitetaan englanniksi, eli muuttujien ja funktioiden nimet ovat englanninkielisiä. Keskustelua voi käydä suomeksi tai englanniksi. Git-commitien otsikot kirjoitetaan mieluiten englanniksi noudattaen [hyviä commit-viestien käytäntöjä](https://gist.github.com/robertpainsi/b632364184e70900af4ab688decf6f53). Lyhyesti:
 
-  - käytä imperatiivimuotoa (käskymuoto)
-  - kirjoitetaan kuin otsikko (iso alkukirjain, ei pistettä loppuun)
+  - käytä imperatiivia (käskymuotoa)
+  - kirjoita kuin otsikko (iso alkukirjain, ei pistettä loppuun)
 
-### Kesken jääneitä kehitysideoita ja suunnitelmia
+### Keskeneräisiä kehitysideoita ja suunnitelmia
 
-Saa lähettää koodia tälle projektille. Tässä muutamia kesken jääneitä ajatuksia ja ideoita projektille.
+Projektiin saa lähettää koodia. Alla on muutamia keskeneräisiä ideoita.
 
-#### Tiedotukset ja kurssitiedot suoraan Google kalenterista
+#### Tiedotukset ja kurssitiedot suoraan Google-kalenterista
 
-Tiedotus ja kurssiaikataulu merkitään tällä hetkellä .json tiedostoihin, mikä ei ole kovin käyttäjäystävällinen. Olisi hyvä, jos sisällöntuottajat voisivat luoda tapahtumia, tiedotuksia ja kurssiaikatauluja suoraan Googlen kalenteriin, josta nettisivu ottaa tarvitsemansa tiedot.
+Tiedotukset ja kurssiaikataulu kirjataan tällä hetkellä .json-tiedostoihin, mikä ei ole kovin käyttäjäystävällistä. Olisi hyvä, jos sisällöntuottajat voisivat luoda tapahtumat, tiedotukset ja kurssiaikataulut suoraan Google-kalenteriin, josta sivusto hakisi tarvitsemansa tiedot.
 
-**Tämä toiminnallisuus on osittain tehty!** Kehitys jätettiin kesken, koska Google kalenterin käyttö voi olla yhtä hankalaa kuin CMS. Mieluiten tehdään CMS:llä, koska SEO ei välttämättä tykkää, että tieto tulee "jäljessä". On siis vaikeampi indeksoida nettisivun sisältöä.
+**Tämä toiminnallisuus on toteutettu osittain.** Kehitys keskeytettiin, koska Google-kalenterin käyttö voi olla yhtä hankalaa kuin CMS:n. Sisältö tuotetaan mieluiten CMS:llä myös hakukoneoptimoinnin vuoksi: jälkikäteen ladattava sisältö voi olla hakukoneille vaikeampi indeksoida.
 
-Tähän liittyvä koodi on kuitenkin jätetty, jos sittenkin muutetaan mieltä, ja halutaan tapahtumat ja kurssiaikataulut Googlen kalenteriin.
+Toiminnallisuuteen liittyvä koodi on kuitenkin jätetty projektiin siltä varalta, että tapahtumat ja kurssiaikataulut halutaan myöhemmin siirtää Google-kalenteriin.
 
-#### Viestin lähetys formilla
+#### Viestin lähettäminen lomakkeella
 
-Nettisivuilla näkyy tällä hetkellä kaikkien sähköpostit, mutta olisi parempi, jos olisi oma viestin lähetys-sivut, mistä sähköpostia voi lähettää kullekin hallituksen jäsenelle ilman, että lähettäjän tarvitsee tietää sähköpostia. Viesti tulisi siis suoraan sähköpostiin. Sähköpostin osoite saa tulla ilmi, jos hallituslainen lähettää takaisin sähköpostia.
+Sivuilla näkyvät tällä hetkellä kaikkien sähköpostiosoitteet. Parempi ratkaisu olisi oma viestinlähetyssivu, jolta viestin voi lähettää kullekin hallituksen jäsenelle tietämättä tämän sähköpostiosoitetta. Viesti välittyisi suoraan vastaanottajan sähköpostiin. Osoite saa tulla ilmi, jos hallituksen jäsen vastaa viestiin.
 
-Netlify tukee tätä ominaisuutta, mutta ei ole varmaa miten helppoa näiden tuunaaminen on sellaiselle tanssikerhon hallitukselle, jossa ei istu yhtäkään nörttiä. Ei saisi tulla ongelmia viestien lähetysten kanssa, kun uusi hallitus aloittaa toimintansa.
+Netlify tukee tätä ominaisuutta, mutta ei ole varmaa, kuinka helppoa sen säätäminen on hallitukselle, jossa ei ole teknistä osaamista. Viestien lähettämisessä ei saisi ilmetä ongelmia, kun uusi hallitus aloittaa toimintansa.
 
-#### Kurssiaikataulu paremmin kurssisivuilla
+#### Kurssiaikataulun parantaminen kurssisivuilla
 
-Kurssiaikataulu näyttää hyvältä pieneltä ruudulta, mutta isolla ruudulla se on liian kapea. Lisäksi olisi hyvä, jos kurssiaikataulusta hieman pimennetään (tai jollain muulla tavalla) ne lajit, jotka ovat jo menneet. Näin käyttäjän on helppompi nähdä suoraan, mikä laji on tulossa seuraavaksi.
+Kurssiaikataulu näyttää hyvältä pienellä näytöllä, mutta isolla näytöllä se on liian kapea. Lisäksi jo menneet lajit olisi hyvä himmentää tai erottaa muulla tavalla, jotta käyttäjä näkee helposti, mikä laji on seuraavana vuorossa.
 
-Yksi idea saada tästä hyvän näköinen on käyttää kahta saraketta, johon on jo kirjoitettu koodipätkä. Tarvitaan siis vain neljä kappaletta kuvia.
+Yksi mahdollinen ratkaisu on kahden sarakkeen asettelu, jota varten on jo olemassa lyhytkoodi. Tarvitaan siis enää neljä kuvaa.
