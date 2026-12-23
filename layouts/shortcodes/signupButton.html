@@ -1,2 +1,7 @@
-{{- /* text: content/etusivu.md (signup.button), link: config/_default/params.yaml (links.signin) */ -}}
-<p><a class="signup-button" href="{{ site.Params.links.signin }}">{{ (site.GetPage "/etusivu.md").Params.signup.button }}</a></p>
+{{- /* text: content/etusivu.md (signup.button, offSeason), link: config/_default/params.yaml (links.signin) */ -}}
+{{- $front := site.GetPage "/etusivu.md" -}}
+{{- if partial "upcomingLessons.html" . -}}
+<p><a class="signup-button" href="{{ site.Params.links.signin }}">{{ $front.Params.signup.button }}</a></p>
+{{- else -}}
+<p>{{ $front.Params.offSeason }}</p>
+{{- end -}}

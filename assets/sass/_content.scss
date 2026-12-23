@@ -214,6 +214,10 @@
       border: solid 3px $lightblue;
     }
   }
+  // dark logo shown as white on the dark background
+  .light-logo img {
+    filter: brightness(0) invert(1);
+  }
   .logo {
     display: inline-block;
     margin: 1.6em 1em;

@@ -1,2 +1,2 @@
-<!-- links.signin defined in params.yaml -->
-Täytä [kurssi-ilmoittautuminen]({{ .Site.Params.links.signin }}) ja tule kursseille!
+<!-- links.signin defined in params.yaml, hidden when data/courses.json has no upcoming lessons -->
+{{ if partial "upcomingLessons.html" . }}Täytä [kurssi-ilmoittautuminen]({{ .Site.Params.links.signin }}) ja tule kursseille!{{ else }}{{ (site.GetPage "/etusivu.md").Params.offSeason }}{{ end }}

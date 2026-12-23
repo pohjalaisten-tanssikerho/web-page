@@ -8,7 +8,7 @@ categories_weight: "6"
 
 Pohjalaisten tanssikerho ry on itsenäinen voittoa tavoittelematon yhdistys, jonka juuret ovat Pohjalaisissa osakunnissa. Idea tanssikerhon perustamiselle on siis kolmen eri osakunnan yhteinen ajatus. Tanssikerho perustettiin 80-luvun alussa ja vuonna 2015 Tanssikerho rekisteröityi yhdistykseksi. Tanssikerho on olemassa osakuntia ja opiskelijoita varten, ja tekee yhteistyötä Pohjalaisten valtuuskunnan kanssa.
 
-{{< figure alt="Pohjalaisten Valtuuskunta" link="http://pohjalaiset.fi" src="/img/logo/pvAlpha.png" >}}
+{{< figure class="light-logo" alt="Pohjalaisten Valtuuskunta" link="http://pohjalaiset.fi" src="/img/logo/pvAlpha.png" >}}
 
 Pohjalaisten valtuuskunta on yhteistyöelin seuraaville osakunnille:
 

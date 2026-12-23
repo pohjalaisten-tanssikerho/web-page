@@ -8,6 +8,7 @@
   <h1 class="main-header">{{ .Title }}</h1>
   <p class="main-description"><em>{{ .Description }}</em></p>
 
+  {{ $lessons := partial "upcomingLessons.html" . }}
   <!-- button and facts are edited in content/etusivu.md, prices come from data/prices.json -->
   {{ with .Params.signup }}
   {{ $prices := slice }}
@@ -23,7 +24,9 @@
       {{ end }}
     </ul>
     <div class="signup-actions">
+      {{ if $lessons }}
       <a class="signup-button" href="{{ site.Params.links.signin }}">{{ .button }}</a>
+      {{ end }}
       <a href="/kurssi/">Mikä kurssi sopii minulle?</a>
     </div>
   </div>
@@ -39,25 +42,15 @@
 
   <div class="wide-content frontpage">
 
-    {{ $courses := index .Site.Data.courses "courses" }}
-    {{ $firstThree := first 3 (sort (where $courses "date" "ge" (now.Format "2006-01-02")) "date" "asec") }}
+    {{ $firstThree := first 3 $lessons }}
     <div id="nextThreeCourses">
-      <h2>Kevät 2027, seuraavat tunnit</h2>
-
-      <!-- <script src="https://cdn.jsdelivr.net/npm/moment@2/moment.min.js"></script> -->
-      <!-- <script src="https://apis.google.com/js/api.js"></script> -->
-      <!-- {{ $firstThreeCourses := resources.Get "/js/firstThreeCourses.js" }} -->
-      <!-- <script src="{{ $firstThreeCourses.Permalink }}"></script> -->
-
       {{ if eq ($firstThree | len) 0 }}
-      <p>
-        POTin kausikurssit jatkuvat jälleen tammikuussa tiistaisin 💃🕺
-        Kurssit järjestetään 19.1.-4.5.2027. Kaikilla kursseilla on kiertävä parinvaihto eli et tarvitse omaa paria, mutta voit ilmoittautua kurssille myös oman parisi kanssa (pitäkää huolta, että ilmoittaudutte samalla kurssille ajoissa, ettei teistä toinen joudu jonopaikalle).
-        Alkeisjatkokurssi on ollut niin suosittu, että nyt järjestämme kaksi opetusryhmää. Kurssien sisältö on keskenään sama. Jos käyt samanaikaisesti kahta eri tasoista kurssia, ota se huomioon alkeisjatkokurssin kellonajan valinnassa.
-      </p>
-      <!-- <p>Kurssien suunnittelu käynnissä, lisätietoa tulossa.</p> -->
-      <!-- <p>Kurssien alkamisajankohdan muistutuksen voi tilata sähköpostiin. Sähköpostia käytetään vain tähän tarkoitukseen, ja muistutuksen jälkeen sähköpostiosoite poistetaan järjestelmästä pysyvästi.</p> -->
+      <!-- offSeason is edited in content/etusivu.md -->
+      <h2>Kausikurssit</h2>
+      <p>{{ .Params.offSeason }}</p>
       {{ else }}
+      {{ $start := time (index $firstThree 0).date }}
+      <h2>{{ cond (lt (int $start.Month) 8) "Kevät" "Syksy" }} {{ $start.Year }}, seuraavat tunnit</h2>
       <p>Tiistaisin Ostrobotnia-talossa, {{ site.Params.address }}</p>
       <p class="course-teacher-legend">Opettajat: <span class="teacher-chip teacher-kimmo">Kimmo &amp; Liza</span> <span class="teacher-chip teacher-tc">Timo &amp; Carola</span></p>
       {{ $rows := slice
@@ -102,14 +95,14 @@
       {{ $eventsCollection := where .Site.RegularPages "Section" "tapahtuma" }}
       {{ $currentDateString := now | time.Format "2006-01-02" }}
       {{ $currentDateFormatted := time.AsTime $currentDateString }}
-      {{ $upcoming := where $eventsCollection "Date" "ge" $currentDateFormatted }}
+      {{ $upcoming := sort (where $eventsCollection "Date" "ge" $currentDateFormatted) "Date" "asc" }}
       <!-- pinned: true in an event's front matter keeps it on the front page even after its date -->
       {{ $pinned := where $eventsCollection "Params.pinned" true }}
-      {{ $events := union $pinned $upcoming | last 4 }}
+      {{ $events := union $pinned $upcoming | first 4 }}
       <!-- you can use printf "%#v" $someVar to debug your variables -->
 
       {{ if eq ($events | len) 0 }}
-      <!-- <p>Tapahtumat jatkuvat tammikuussa!</p> -->
+      <p>Ei tulevia tapahtumia tällä hetkellä.</p>
       {{ else }}
       <ul>
         <!-- Sort both by clock and by date -->
