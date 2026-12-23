@@ -99,7 +99,7 @@ Projektissa on lisäksi omia lyhytkoodeja, joita ei ole dokumentoitu Hugon sivui
   - `{{% bank %}}` – lisää pankkitiedot
   - `{{< footnote >}} tekstiä välissä {{< /footnote >}}` – pienentää välissä olevan tekstin; tarkoitettu alaviitteille
   - `{{< link facebook|whatsapp|signin >}}` – lisää valitun linkin
-  - `{{< twoColumnImage imgPlacement="left|right" height="n" src="url" alt="kuvaus" >}}` – kuva ja teksti kahdessa sarakkeessa. `alt` on kuvan lyhyt kuvaus ruudunlukijoille. `src` viittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture, jonka alikansioissa `mobile` ja `desktop` on oltava samannimiset kuvat. `height` määrittää kuvan korkeuden.
+  - `{{< twoColumnImage imgPlacement="left|right" height="n" src="url" alt="kuvaus" >}}` – kuva ja teksti kahdessa sarakkeessa. `alt` on kuvan lyhyt kuvaus ruudunlukijoille. `src` viittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture, jonka alikansioissa `mobile` ja `desktop` on oltava samannimiset kuvat. `height` määrittää kuvan vähimmäiskorkeuden; laatikko kasvaa tekstin mukana.
 
 Lyhytkoodeissa on käytettävä oikeita merkkejä: joko `%` tai `< >`. Merkkiä `%` käytettäessä lyhytkoodin sisältö käsitellään Markdownina, merkkejä `< >` käytettäessä ei. Oikea muoto selviää lähinnä tästä dokumentista tai lyhytkoodin lähdekoodista.
 

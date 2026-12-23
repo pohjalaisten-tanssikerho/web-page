@@ -1,17 +1,17 @@
 <section class="desktop">
   {{ if eq (.Get "imgPlacement") "left" }}
   <div class="image" {{ with .Get `alt` }}role="img" aria-label="{{ . }}"{{ end }} style="
-                            height: {{ add (int (.Get `height`)) 32 }}px;
+                            min-height: {{ .Get `height` }}px;
                             background-image: url('/img/picture/desktop/{{ .Get `src` }}');
                             border-right: 2px solid #0b3c5d;
                             "></div>
-  <div class="content" style="height: {{ (.Get `height`) }}px;">{{ .Inner | markdownify }}</div>
+  <div class="content">{{ .Inner | markdownify }}</div>
   {{ end }}
 
   {{ if eq (.Get "imgPlacement") "right" }}
-  <div class="content" style="height: {{ (.Get `height`) }}px;">{{ .Inner | markdownify }}</div>
+  <div class="content">{{ .Inner | markdownify }}</div>
   <div class="image" {{ with .Get `alt` }}role="img" aria-label="{{ . }}"{{ end }} style="
-                            height: {{ add (int (.Get `height`)) 32 }}px;
+                            min-height: {{ .Get `height` }}px;
                             background-image: url('/img/picture/desktop/{{ .Get `src` }}');
                             border-left: 2px solid #0b3c5d;
                             "></div>

@@ -153,27 +153,25 @@
   section.desktop {
     display: none;
     @media only screen and (min-width: 768px) {
-      display: block;
+      display: flex;
     }
     width: $section-width;
     margin: 0 auto;
     border: 2px solid $lightblue;
     border-radius: 4px;
-    overflow: auto;
+    overflow: hidden;
     margin-bottom: 36px;
     p {
       padding-top: 0;
     }
     .content {
       width: ($section-width / 2 - 1px);
-      display: block;
-      float: left;
       padding: $section-height-padding 0;
       background: $opacity-half;
     }
     .image {
       background-size: cover;
-      float: left;
+      background-position: top;
       width: 373px;
     }
   }

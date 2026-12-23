@@ -15,15 +15,23 @@ offSeason: Kausi on päättynyt. Seuraavan kauden kurssit julkaistaan näillä s
 ---
 # Paritanssin huumaa opiskelijoille!
 
-{{< twoColumnImage imgPlacement="right" height="573" src="annika-juuso.jpg" alt="Tanssipari tanssii lähekkäin">}} Paritanssi on hauska, sosiaalinen ja liikunnallinen harrastus, jossa viihtyy jokainen. Tanssi on aina ollut osa kulttuuria ja historiaa, ja täten myös sivistystä. Jokainen törmää paritansseihin viimeistään elämänsä kohokohdissa, joista tunnetuimmat lienevät häiden valssit ja lukion vanhojen tanssit. Kansantanssijoihinkin saattaa törmätä Helsingin keskustassa ja välimeren lomakohteissa salsa on tuttu näky.
+{{< twoColumnImage imgPlacement="right" height="400" src="annika-juuso.jpg" alt="Tanssipari tanssii lähekkäin" >}}
+## Tule sellaisena kuin olet
 
-Tanssiharrastus on erinomainen harrastus, koska siinä yhdistyy monia asioita mielenkiintoiseksi kokonaisuudeksi. Paritanssissa musiikki ja liike kietoutuvat yhteen samalla, kun kokemus jaetaan tanssiparin kanssa. Laji ja musiikki luovat tunnetilan: tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta, bachatassa herkkyyttä ja sensuaalisuutta jne. Varmasti jokaiselle löytyy oma suosikki! {{< /twoColumnImage >}}
+POT on opiskelijoiden ja opiskelijamielisten oma tanssikerho. Alkeiskurssilla et tarvitse aiempaa kokemusta etkä omaa paria: tunneilla paria vaihdetaan, joten tutustut samalla uusiin ihmisiin.
 
-{{< twoColumnImage imgPlacement="left" height="573" src="minttu-ilmari.jpg" alt="Hymyilevä tanssipari tanssilattialla">}} Suomalainen lavatanssimaailma on erittäin lajirikas. Saman illan aikana voi olla helpostikin kymmenen eri lajia. Lajien moninaisuus on rikkautta ja se tuo tanssiin mielenkiintoa sekä tunnetilojen vaihtelevuutta. Pohjalaisten tanssikerho opettaa kaikkia yleisimpiä tanssilajeja, joita suomalaisilla lavoilla tanssitaan. Tanssikerhossa opettavat ammattiopettajat monien vuosien kokemuksella. Opettajat ja POTin lämminhenkinen yhteisö auttavat ja ovat tukena tanssikulttuuriin tutustumisessa.
+Tunneilla opettavat ammattiopettajat, joilla on monen vuoden kokemus. Apua saat myös muilta kerholaisilta.
+{{< /twoColumnImage >}}
 
-Pohjalaisten tanssikerho järjestää opiskelijoille ja opiskelijamielisille lukukauden pituisia paritanssikursseja, joissa opetus tapahtuu viikottain. Näiden lisäksi kerho järjestää ekskursioita, tanssibileitä ja tiiviskursseja.
+{{< twoColumnImage imgPlacement="left" height="400" src="minttu-ilmari.jpg" alt="Hymyilevä tanssipari tanssilattialla" >}}
+## Monta lajia, monta tunnelmaa
 
-Tervetuloa iloiseen joukkoomme! Nähdään tanssilattialla! {{< /twoColumnImage >}}
+Opit yleisimmät lajit, joita suomalaisilla tanssilavoilla tanssitaan. Tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta ja bachatassa herkkyyttä. Varmasti jokaiselle löytyy oma suosikki!
+
+Viikoittaisten kurssien lisäksi järjestämme tanssibileitä, tiiviskursseja ja ekskursioita.
+
+Tervetuloa iloiseen joukkoomme! Nähdään tanssilattialla!
+{{< /twoColumnImage >}}
 
 # Pohjalaiset osakunnat
 
