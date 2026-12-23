@@ -20,15 +20,17 @@ offSeason: Kausi on päättynyt. Seuraavan kauden kurssit julkaistaan näillä s
 
 POT on opiskelijoiden ja opiskelijamielisten oma tanssikerho. Alkeiskurssilla et tarvitse aiempaa kokemusta etkä omaa paria: tunneilla paria vaihdetaan, joten tutustut samalla uusiin ihmisiin.
 
-Tunneilla opettavat ammattiopettajat, joilla on monen vuoden kokemus. Apua saat myös muilta kerholaisilta.
+Tunneilla opettavat ammattiopettajat, joilla on monen vuoden kokemus. Myös kerhon lämminhenkinen yhteisö auttaa alkuun.
+
+Kurssit kestävät lukukauden, ja opetuskertoja on 14.
 {{< /twoColumnImage >}}
 
 {{< twoColumnImage imgPlacement="left" height="400" src="minttu-ilmari.jpg" alt="Hymyilevä tanssipari tanssilattialla" >}}
 ## Monta lajia, monta tunnelmaa
 
-Opit yleisimmät lajit, joita suomalaisilla tanssilavoilla tanssitaan. Tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta ja bachatassa herkkyyttä. Varmasti jokaiselle löytyy oma suosikki!
+Opit yleisimmät lajit, joita suomalaisilla tanssilavoilla tanssitaan. Niillä pärjäät myös häissä ja opiskelijabileissä. Tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta ja bachatassa herkkyyttä. Varmasti jokaiselle löytyy oma suosikki!
 
-Viikoittaisten kurssien lisäksi järjestämme tanssibileitä, tiiviskursseja ja ekskursioita.
+Viikoittaisten kurssien lisäksi järjestämme tanssibileitä, tiiviskursseja ja ekskursioita. Kurssilaisena pääset myös Hämäläis-Osakunnan tanssikerhon tanssibileisiin.
 
 Tervetuloa iloiseen joukkoomme! Nähdään tanssilattialla!
 {{< /twoColumnImage >}}
