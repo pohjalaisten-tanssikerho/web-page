@@ -94,6 +94,59 @@
       text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
     }
   }
+  .signup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    box-sizing: border-box;
+    max-width: 844px;
+    margin: 20px auto 24px auto;
+    padding: 16px;
+    background-color: #022140cc;
+    border: 2px solid $lightblue;
+    border-radius: 4px;
+    .signup-facts {
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .signup-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      a:not(.signup-button) {
+        padding: 10px 0;
+      }
+    }
+    .signup-button {
+      box-sizing: border-box;
+      padding: 12px 24px;
+      border-radius: 4px;
+      background-color: $orange;
+      color: $nightblue;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      text-shadow: none;
+      &:hover {
+        background-color: $white;
+        color: $nightblue;
+      }
+    }
+    a:focus-visible {
+      outline: 3px solid $white;
+      outline-offset: 3px;
+    }
+    @media only screen and (max-width: 780px) {
+      .signup-actions, .signup-button {
+        width: 100%;
+      }
+    }
+  }
   $section-width: 748px;
   $section-height-padding: 16px;
   section.desktop {
@@ -163,6 +216,21 @@
   .logo {
     display: inline-block;
     margin: 1.6em 1em;
+    @media only screen and (max-width: 780px) {
+      box-sizing: border-box;
+      width: 30%;
+      margin: 1em 0;
+      padding: 0 6px;
+      vertical-align: top;
+      img {
+        width: 100%;
+        height: auto;
+      }
+      h4, p {
+        padding: 0;
+        font-size: 13px;
+      }
+    }
   }
   .date-event {
     font-size: 23px;
@@ -455,6 +523,22 @@
   @extend %table-data;
   .course-slot {
     font-weight: 600;
+  }
+  th a {
+    color: lighten($neonblue, 12%);
+    text-shadow: none;
+    &:hover {
+      color: $orange;
+    }
+  }
+  .course-slot {
+    @media only screen and (min-width: 781px) {
+      padding: 4px 8px;
+    }
+  }
+  .course-time {
+    display: block;
+    white-space: nowrap;
   }
   .teacher-label {
     display: block;

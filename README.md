@@ -73,6 +73,10 @@ Helpointa on kopioida vanha tapahtuma ja muuttaa sen metatietoja. Metatiedot ova
 
 Ilmoittautumislinkki päivitetään tiedostoon [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Linkki kirjoitetaan kenttään `signin` lainausmerkkien väliin.
 
+#### Etusivun ilmoittautumislaatikon päivittäminen
+
+Laatikon painikkeen teksti (`button`) ja lyhyet faktat (`facts`) ovat tiedoston [content/etusivu.md](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/etusivu.md) alussa kentässä `signup`. Vaihda painikkeen tekstiin oikea kausi samalla, kun päivität ilmoittautumislinkin. Hinnat tulevat automaattisesti tiedostosta `data/prices.json` ja kurssien kellonajat tiedostosta `data/coursesMeta.json`.
+
 #### Hallitussivun päivittäminen
 
 Hallituksen jäsenet ovat tietokannassa [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json). Henkilölle lisätään kuva tallentamalla se kansioon [board](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/board) ja viittaamalla siihen board.json-tiedoston kentässä `pictures`. **Kuvan koon tulee olla 214 × 220 px tai kuvasuhteeltaan sama.**
