@@ -10,3 +10,7 @@ address: "Ostrobotnia-talo, Töölönkatu 3"
 pinned: true
 ---
 POTin kevään 2027 paritanssikausikurssit alkavat ti 19.1.2027 Bottalla! Kausikurssien tiedot löytyvät [kausikurssit](/kurssi/) osiosta. Tervetuloa oppimaan yleisimpiä ja hauskimpia paritanssilajeja.
+
+Voit tulla yksin tai parin kanssa, ja kaksi ensimmäistä kertaa ovat ilmaisia.
+
+{{< signupButton >}}

@@ -1,6 +1,6 @@
 ---
 title: "Alkeet"
-description: "Kursilla aloitetaan aivan alkeista. Tälle kurssille et tarvitse omaa paria. Sosiaalitanssia ja uusiin ihmisiin tutustumista parhaimmillaan."
+description: "Kurssilla aloitetaan aivan alkeista. Tälle kurssille et tarvitse omaa paria. Sosiaalitanssia ja uusiin ihmisiin tutustumista parhaimmillaan."
 subdirectories: ["kurssi_kausi"]
 subdirectories_weight: 2
 draft: false

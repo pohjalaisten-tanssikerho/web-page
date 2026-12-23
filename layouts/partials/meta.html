@@ -1,0 +1,22 @@
+{{- $site := "Pohjalaisten tanssikerho (POT)" -}}
+{{- $title := .Params.articleTitle | default .Title -}}
+{{- /* section pages have no title of their own, use the navigation label */ -}}
+{{- if eq .Kind "section" -}}
+  {{- $url := printf "%s/" .Section -}}
+  {{- range site.Params.navigation.header -}}{{- if eq .item.url $url -}}{{- $title = .item.label | humanize -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $full := $site -}}
+{{- if and $title (not .IsHome) -}}{{- $full = printf "%s | %s" $title $site -}}{{- end -}}
+{{- $description := .Description | default (site.GetPage "/etusivu.md").Description -}}
+{{- $url := printf "%s%s" site.Params.siteUrl .RelPermalink -}}
+<title>{{ $full }}</title>
+    <meta name="description" content="{{ $description }}">
+    <!-- link previews on WhatsApp, Facebook etc. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fi_FI">
+    <meta property="og:site_name" content="{{ $site }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ $site }}{{ else }}{{ $title | default $site }}{{ end }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $url }}">
+    <meta property="og:image" content="{{ site.Params.siteUrl }}/img/picture/hanne-ilmari.jpg">
+    <meta name="twitter:card" content="summary_large_image">

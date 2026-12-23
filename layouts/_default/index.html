@@ -77,7 +77,7 @@
           {{ $teacher := index . (printf "%sTeacher" $row.key) }}
           <td class="course-slot {{ if in $teacher "Kimmo" }}teacher-kimmo{{ else if eq $teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ index . $row.key }}<span class="teacher-label">{{ $teacher }}</span></td>
           {{ else if eq $i 0 }}
-          <td rowspan="{{ len $rows }}"><span class="vertical-text">{{ .message | upper }}</span></td>
+          <td class="break-week" rowspan="{{ len $rows }}"><span class="vertical-text">{{ .message }}</span></td>
           {{ end }}
           {{ end }}
         </tr>

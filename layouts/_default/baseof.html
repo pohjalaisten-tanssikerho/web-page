@@ -3,10 +3,10 @@
 <html lang="fi">
   <head>
 
-    <title>Pohjalaisten Tanssikerho (POT)</title>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{ partial "meta.html" . }}
 
     {{ $styles := resources.Get "sass/index.scss" | toCSS | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="all">
