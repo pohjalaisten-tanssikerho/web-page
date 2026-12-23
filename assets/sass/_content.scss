@@ -62,6 +62,26 @@
   table {
     margin: 30px auto;
   }
+  .signup-button {
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 12px 24px;
+    border-radius: 4px;
+    background-color: $orange;
+    color: $nightblue;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: none;
+    &:hover {
+      background-color: $white;
+      color: $nightblue;
+    }
+  }
+  .signup-button:focus-visible, .signup a:focus-visible {
+    outline: 3px solid $white;
+    outline-offset: 3px;
+  }
   .jumbotron {
     background-image: url("/img/picture/hanne-ilmari.jpg");
     background-size: cover;
@@ -121,25 +141,6 @@
       a:not(.signup-button) {
         padding: 10px 0;
       }
-    }
-    .signup-button {
-      box-sizing: border-box;
-      padding: 12px 24px;
-      border-radius: 4px;
-      background-color: $orange;
-      color: $nightblue;
-      font-size: 17px;
-      font-weight: bold;
-      text-align: center;
-      text-shadow: none;
-      &:hover {
-        background-color: $white;
-        color: $nightblue;
-      }
-    }
-    a:focus-visible {
-      outline: 3px solid $white;
-      outline-offset: 3px;
     }
     @media only screen and (max-width: 780px) {
       .signup-actions, .signup-button {
@@ -556,7 +557,17 @@
   th:not(:first-child) {
     min-width: 110px;
     @media only screen and (max-width: 480px) {
-        min-width: 95px;
+      min-width: 0;
+    }
+  }
+}
+
+// all four groups side by side, must fit a 320px wide phone
+.course-table-all {
+  @media only screen and (max-width: 480px) {
+    tr th, tr td {
+      padding: 4px 3px;
+      font-size: 12px;
     }
   }
 }
