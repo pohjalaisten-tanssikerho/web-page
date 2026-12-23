@@ -1,5 +1,5 @@
 {{ $show := .Get 0 }}
-<p class="course-teacher-legend">Opettajat: <span class="teacher-chip teacher-kimmo">Kimmo</span> <span class="teacher-chip teacher-tc">Timo &amp; Carola</span></p>
+<p class="course-teacher-legend">Opettajat: <span class="teacher-chip teacher-kimmo">Kimmo &amp; Liza</span> <span class="teacher-chip teacher-tc">Timo &amp; Carola</span></p>
 <table class="course-table">
 {{ $courses := index .Site.Data.courses "courses" }}
 {{ if eq $show "alkeisjatko" }}
@@ -15,23 +15,23 @@
   {{ $t := time .date }}
   <th class="date">{{ $t.Day }}.{{ printf "%d" $t.Month }}.</th>
   {{ if eq $show "alkeet" }}
-  <td class="course-slot {{ if eq .alkeetTeacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeetTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeet }}<span class="teacher-label">{{ .alkeetTeacher }}</span></td>
+  <td class="course-slot {{ if in .alkeetTeacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeetTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeet }}<span class="teacher-label">{{ .alkeetTeacher }}</span></td>
   {{ end }}
   {{ if eq $show "alkeetOma" }}
   <td>{{ .alkeetOma }}</td>
   {{ end }}
   {{ if eq $show "alkeisjatko" }}
-  <td class="course-slot {{ if eq .alkeisjatko1Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko1Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko1 }}<span class="teacher-label">{{ .alkeisjatko1Teacher }}</span></td>
-  <td class="course-slot {{ if eq .alkeisjatko2Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko2Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko2 }}<span class="teacher-label">{{ .alkeisjatko2Teacher }}</span></td>
+  <td class="course-slot {{ if in .alkeisjatko1Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko1Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko1 }}<span class="teacher-label">{{ .alkeisjatko1Teacher }}</span></td>
+  <td class="course-slot {{ if in .alkeisjatko2Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko2Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko2 }}<span class="teacher-label">{{ .alkeisjatko2Teacher }}</span></td>
   {{ end }}
   {{ if eq $show "alkeisjatko1" }}
-  <td class="course-slot {{ if eq .alkeisjatko1Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko1Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko1 }}<span class="teacher-label">{{ .alkeisjatko1Teacher }}</span></td>
+  <td class="course-slot {{ if in .alkeisjatko1Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko1Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko1 }}<span class="teacher-label">{{ .alkeisjatko1Teacher }}</span></td>
   {{ end }}
   {{ if eq $show "alkeisjatko2" }}
-  <td class="course-slot {{ if eq .alkeisjatko2Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko2Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko2 }}<span class="teacher-label">{{ .alkeisjatko2Teacher }}</span></td>
+  <td class="course-slot {{ if in .alkeisjatko2Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko2Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko2 }}<span class="teacher-label">{{ .alkeisjatko2Teacher }}</span></td>
   {{ end }}
   {{ if eq $show "jatko" }}
-  <td class="course-slot {{ if eq .jatkoTeacher "Kimmo" }}teacher-kimmo{{ else if eq .jatkoTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .jatko }}<span class="teacher-label">{{ .jatkoTeacher }}</span></td>
+  <td class="course-slot {{ if in .jatkoTeacher "Kimmo" }}teacher-kimmo{{ else if eq .jatkoTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .jatko }}<span class="teacher-label">{{ .jatkoTeacher }}</span></td>
   {{ end }}
 </tr>
 {{ else }}
