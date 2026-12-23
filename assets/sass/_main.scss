@@ -16,6 +16,11 @@ a {
   }
 }
 
+a:focus-visible, button:focus-visible {
+  outline: 3px solid $orange;
+  outline-offset: 2px;
+}
+
 p {
   font-size: 15px;
   line-height: 1.6em;

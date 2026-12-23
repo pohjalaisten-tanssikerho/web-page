@@ -73,6 +73,14 @@ Helpointa on kopioida vanha tapahtuma ja muuttaa sen metatietoja. Metatiedot ova
 
 Ilmoittautumislinkki päivitetään tiedostoon [config/_default/params.yaml](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/config/_default/params.yaml). Linkki kirjoitetaan kenttään `signin` lainausmerkkien väliin.
 
+#### Etusivun ilmoittautumislaatikon päivittäminen
+
+Laatikon painikkeen teksti (`button`) ja lyhyet faktat (`facts`) ovat tiedoston [content/etusivu.md](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/etusivu.md) alussa kentässä `signup`. Vaihda painikkeen tekstiin oikea kausi samalla, kun päivität ilmoittautumislinkin. Hinnat tulevat automaattisesti tiedostosta `data/prices.json` ja kurssien kellonajat tiedostosta `data/coursesMeta.json`.
+
+Kauden toisen tunnin jälkeen painike vaihtuu automaattisesti kentän `signup.late` tekstiin ja vie sähköposti-ilmoittautumisen ohjeisiin. ”Mikä kurssi sopii minulle?” -laatikon tekstit ovat kentässä `courseGuide`.
+
+Kun tiedostossa `data/courses.json` ei ole enää tulevia tunteja, ilmoittautumispainike piiloutuu ja sen tilalla näytetään kentän `offSeason` teksti (tiedostossa `content/etusivu.md`). Painike palaa, kun uuden kauden tunnit lisätään. Kauden nimi (esimerkiksi ”Kevät 2027”) päätellään seuraavan tunnin päivämäärästä.
+
 #### Hallitussivun päivittäminen
 
 Hallituksen jäsenet ovat tietokannassa [board.json](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/data/board.json). Henkilölle lisätään kuva tallentamalla se kansioon [board](https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/board) ja viittaamalla siihen board.json-tiedoston kentässä `pictures`. **Kuvan koon tulee olla 214 × 220 px tai kuvasuhteeltaan sama.**
@@ -93,7 +101,7 @@ Projektissa on lisäksi omia lyhytkoodeja, joita ei ole dokumentoitu Hugon sivui
   - `{{% bank %}}` – lisää pankkitiedot
   - `{{< footnote >}} tekstiä välissä {{< /footnote >}}` – pienentää välissä olevan tekstin; tarkoitettu alaviitteille
   - `{{< link facebook|whatsapp|signin >}}` – lisää valitun linkin
-  - `{{< twoColumnImage imgPlacement="left|right" height="n" src="url" >}}` – kuva ja teksti kahdessa sarakkeessa. `src` viittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture, jonka alikansioissa `mobile` ja `desktop` on oltava samannimiset kuvat. `height` määrittää kuvan korkeuden.
+  - `{{< twoColumnImage imgPlacement="left|right" height="n" src="url" alt="kuvaus" >}}` – kuva ja teksti kahdessa sarakkeessa. `alt` on kuvan lyhyt kuvaus ruudunlukijoille. `src` viittaa kansioon https://github.com/pohjalaisten-tanssikerho/web-page/tree/master/static/img/picture, jonka alikansioissa `mobile` ja `desktop` on oltava samannimiset kuvat. `height` määrittää kuvan vähimmäiskorkeuden; laatikko kasvaa tekstin mukana.
 
 Lyhytkoodeissa on käytettävä oikeita merkkejä: joko `%` tai `< >`. Merkkiä `%` käytettäessä lyhytkoodin sisältö käsitellään Markdownina, merkkejä `< >` käytettäessä ei. Oikea muoto selviää lähinnä tästä dokumentista tai lyhytkoodin lähdekoodista.
 

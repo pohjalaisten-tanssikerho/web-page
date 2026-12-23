@@ -3,10 +3,10 @@
 <html lang="fi">
   <head>
 
-    <title>Pohjalaisten Tanssikerho (POT)</title>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{ partial "meta.html" . }}
 
     {{ $styles := resources.Get "sass/index.scss" | toCSS | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" media="all">
@@ -40,37 +40,11 @@
 
         <div class="middle">
 
-          <span class="hide mobile-header">
-            <a href="#" onclick="toggleMobileMenu()"><div class="logo-bullet"></div><span class="mobile-menu">menu</span></a>
+          <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+            <span class="logo-bullet"></span>Valikko
+          </button>
 
-            <script>
-              function navigationMenu() {
-                return document.querySelector("nav ul")
-              }
-              function toggleMobileMenu() {
-                document.querySelector(".mobile-header .logo-bullet").classList.toggle('highlight')
-                navigationMenu().classList.toggle("visible")
-                let menuList = document.querySelectorAll("nav ul li")
-                let display = (menuList[0].style.display == "") ? "block" : ""
-                for (i = 0; i< menuList.length; i++) {
-                  menuList[i].style.display = display
-                }
-              }
-              // disable mobile navigation menu when touching outside of it
-              addEventListener("mouseup", (event) => {
-                const navMenu = navigationMenu()
-                if (!navMenu.classList.contains("visible")) return
-                if (event.target.classList.contains("mobile-menu")) return
-                if (event.target.classList.contains("logo-bullet")) return
-                if (!navMenu.contains(event.target)) {
-                  navMenu.classList.toggle("visible")
-                }
-              })
-            </script>
-
-          </span>
-
-          <ul>
+          <ul id="main-menu">
             {{ range .Site.Params.navigation.header }}
             <li><a href="/{{ .item.url }}"><div class="logo-bullet"></div>{{ .item.label | upper}}</a>
               {{ with .item.subdir }}
@@ -85,7 +59,7 @@
                         {{ $events := where $.Site.RegularPages "Section" "tapahtuma" }}
                         {{ $currentDateString := now | time.Format "2006-01-02" }}
                         {{ $currentDateFormatted := time.AsTime $currentDateString }}                  
-                        {{ $events := $events | intersect (where $events "Date" "ge" $currentDateFormatted) | first 4 }}
+                        {{ $events := first 4 (sort (where $events "Date" "ge" $currentDateFormatted) "Date" "asc") }}
 
                         {{ if eq ($events | len) 0 }}
                         <li>Ei tulevia tapahtumia tällä hetkellä. Menneitä tapahtumia voi katsella <a href="/tapahtuma" class="blue-link">tapahtuma-sivuilta</a>.</li>
@@ -102,7 +76,9 @@
                         {{ end }}
                       {{ else }}
                         {{ range (index $.Site.Taxonomies.subdirectories .sub) }}
+                          {{ if .Title }}
                           <li><a href="{{ .Page.RelPermalink }}">{{ .Title }}</a></li>
+                          {{ end }}
                         {{ end }}
                       {{ end }}
                     {{ end }}
@@ -126,6 +102,27 @@
 
       </div><div class="right"></div>
       </nav>
+      <script>
+        (() => {
+          const toggle = document.querySelector(".menu-toggle")
+          const menu = document.getElementById("main-menu")
+          const setMenu = (open) => {
+            toggle.setAttribute("aria-expanded", open)
+            menu.classList.toggle("visible", open)
+          }
+          const isOpen = () => menu.classList.contains("visible")
+          toggle.addEventListener("click", () => setMenu(!isOpen()))
+          // close the mobile menu when touching outside of it or pressing Esc
+          document.addEventListener("click", (event) => {
+            if (isOpen() && !menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false)
+          })
+          document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape" || !isOpen()) return
+            setMenu(false)
+            toggle.focus()
+          })
+        })()
+      </script>
 
       {{ end }}
 
