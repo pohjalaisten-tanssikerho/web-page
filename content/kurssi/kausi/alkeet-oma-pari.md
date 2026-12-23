@@ -1,7 +1,7 @@
-<!-- tätä kurssiversiota ei enää järjestetä -->
-
 ---
+# tätä kurssiversiota ei enää järjestetä
 title: "Alkeet oman parin kanssa"
+draft: true
 description: "Alkeiskurssi, jolle voi osallistua oman lempihenkilönsä kanssa."
 subdirectories: ["kurssi_kausi_old"]
 subdirectories_weight: 2

@@ -33,7 +33,7 @@ Alkeiskurssi on suunnattu tanssiharrastusta aloittaville tanssijoille, eikä vaa
 -- Opettajat oma pari alkeet: huippuopettajat Timo Arstila ja Carola Winqvist (kauden alkupuolisko), Kimmo Luukkonen ja näyttöpari (kauden loppupuolisko).
 
 Tanssilajit löydät seuraavien linkkien takaa:  
-[Alkeet oman parin kanssa](/kurssi/kausi/alkeet-oma-pari/)  
+Alkeet oman parin kanssa  
 [Alkeet parinvaihdolla](/kurssi/kausi/alkeet-parinvaihto/)
 
 Hinnaston ja maksuohjeet löydät [täältä](/kurssi/hinnasto-ja-maksaminen/).
