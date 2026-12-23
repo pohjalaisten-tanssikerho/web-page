@@ -8,4 +8,4 @@ date: "2026-09-08"
 clock: "17:15 - 21:00"
 address: "Ostrobotnia-talo, Töölönkatu 3"
 ---
-POTin syksyn 2026 paritanssi kausikurssit alkavat ti 8.9.2026 Bottalla! Kausikurssien tiedot löytyvät [kausikurssit](/kurssi/) osiosta. Tervetuloa oppimaan yleisimpiä ja hauskimpia paritanssilajeja.
+POTin syksyn 2026 paritanssikausikurssit alkavat ti 8.9.2026 Bottalla! Kausikurssien tiedot löytyvät [kausikurssit](/kurssi/) osiosta. Tervetuloa oppimaan yleisimpiä ja hauskimpia paritanssilajeja.
