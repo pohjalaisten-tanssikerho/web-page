@@ -91,8 +91,17 @@
     @media only screen and (max-width: 780px) {
       margin-bottom: 1em;
       padding-bottom: 0;
-      // darker top keeps the title and introduction readable over the photo
-      background-image: linear-gradient(rgba(2, 33, 64, .85), rgba(2, 33, 64, .8) 300px, rgba(2, 33, 64, 0) 480px), url("/img/picture/hanne-ilmari.jpg");
+      // photo as a band behind the top, fading out before the introduction
+      --photo: clamp(140px, 26vw, 200px);
+      background: linear-gradient(rgba(2, 33, 64, 0) calc(var(--photo) - 40px), $nightblue calc(var(--photo) + 90px)), url("/img/picture/hanne-ilmari.jpg") 92% -30px / unquote("max(100%, 570px)") auto no-repeat $nightblue;
+      .main-header {
+        padding-top: var(--photo);
+        font-size: clamp(27px, 8.4vw, 45px);
+        line-height: 1.25;
+      }
+      .wide-content {
+        margin-left: 0;
+      }
     }
     .blue-background {
       background-color: #022140cc;
@@ -129,7 +138,15 @@
     background-color: #022140cc;
     border: 2px solid $lightblue;
     border-radius: 4px;
+    a:not(.signup-button) {
+      color: lighten($neonblue, 12%);
+      text-shadow: none;
+      &:hover {
+        color: $orange;
+      }
+    }
     .signup-facts {
+      flex: 1 1 320px;
       margin: 0;
       padding: 0;
       line-height: 1.7;
@@ -651,6 +668,23 @@
     font-size: 14px;
   }
   align-items: center;
+}
+
+.side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  @media only screen and (max-width: 780px) {
+    gap: 0;
+    width: 100%;
+  }
+  .course-guide {
+    font-size: 15px;
+    p {
+      margin: 0;
+      padding: 4px 0 0 0;
+    }
+  }
 }
 
 .wide-content{

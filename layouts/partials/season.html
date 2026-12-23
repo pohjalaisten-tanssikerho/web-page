@@ -1,0 +1,23 @@
+{{- /*
+  Current season, worked out from data/courses.json:
+    phase:   "open" until the second lesson (free trials, signup with the form),
+             "late" after it (signup by email), "off" when no lessons are left
+    lessons: this season's lessons without breaks
+*/ -}}
+{{- $phase := "off" -}}
+{{- $lessons := slice -}}
+{{- $upcoming := partial "upcomingLessons.html" . -}}
+{{- with $upcoming -}}
+  {{- $next := time (index . 0).date -}}
+  {{- range sort site.Data.courses.courses "date" "asc" -}}
+    {{- $t := time .date -}}
+    {{- if and (eq .message "") (eq $t.Year $next.Year) (eq (lt (int $t.Month) 8) (lt (int $next.Month) 8)) -}}
+      {{- $lessons = $lessons | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $phase = "open" -}}
+  {{- if ge (len $lessons) 2 -}}
+    {{- if gt (now.Format "2006-01-02") (index $lessons 1).date -}}{{- $phase = "late" -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{ return (dict "phase" $phase "lessons" $lessons) }}

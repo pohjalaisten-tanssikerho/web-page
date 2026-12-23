@@ -1,2 +1,3 @@
-<!-- links.signin defined in params.yaml, hidden when data/courses.json has no upcoming lessons -->
-{{ if partial "upcomingLessons.html" . }}Täytä [kurssi-ilmoittautuminen]({{ .Site.Params.links.signin }}) ja tule kursseille!{{ else }}{{ (site.GetPage "/etusivu.md").Params.offSeason }}{{ end }}
+<!-- links.signin defined in params.yaml, text follows the season in data/courses.json -->
+{{ $phase := (partial "season.html" .).phase }}{{ $front := site.GetPage "/etusivu.md" }}
+{{ if eq $phase "open" }}Täytä [kurssi-ilmoittautuminen]({{ .Site.Params.links.signin }}) ja tule kursseille!{{ else if eq $phase "late" }}Kausi on jo alkanut. [{{ $front.Params.signup.late.button }}](/kurssi/ilmoittautuminen/#kesken-kauden){{ else }}{{ $front.Params.offSeason }}{{ end }}

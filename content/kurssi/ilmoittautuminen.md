@@ -8,13 +8,13 @@ description: "Ilmoittaudu kursseille."
 
 # Ilmoittautuminen kursseille
 
-Kausikursseille ilmoittaudutaan täyttämällä ilmoittautumislomake.
+Kausikursseille ilmoittaudutaan kauden alussa ilmoittautumislomakkeella ja kokeilukertojen jälkeen sähköpostilla.
 
 {{< signupButton >}}
 
 Tiiviskursseille ilmoittautuminen tapahtuu erillisellä lomakkeella, joka julkaistaan tiiviskurssisivujen yhteydessä.
 
-## Ilmoittautuminen kokeilukertojen jälkeen
+## Ilmoittautuminen kokeilukertojen jälkeen {#kesken-kauden}
 
 Alkukauden kokeilukertojen jälkeen kausikursseille ilmoittaudutaan sähköpostilla osoitteeseen [pohjalaistentanssikerho.ry@gmail.com](mailto:pohjalaistentanssikerho.ry@gmail.com). Kirjoitathan viestiin seuraavat tiedot:
 

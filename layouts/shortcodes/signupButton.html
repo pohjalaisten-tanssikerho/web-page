@@ -1,7 +1,10 @@
-{{- /* text: content/etusivu.md (signup.button, offSeason), link: config/_default/params.yaml (links.signin) */ -}}
+{{- /* text: content/etusivu.md (signup, offSeason), link: config/_default/params.yaml (links.signin) */ -}}
 {{- $front := site.GetPage "/etusivu.md" -}}
-{{- if partial "upcomingLessons.html" . -}}
+{{- $phase := (partial "season.html" .).phase -}}
+{{- if eq $phase "open" -}}
 <p><a class="signup-button" href="{{ site.Params.links.signin }}">{{ $front.Params.signup.button }}</a></p>
+{{- else if eq $phase "late" -}}
+<p><a class="signup-button" href="/kurssi/ilmoittautuminen/#kesken-kauden">{{ $front.Params.signup.late.button }}</a></p>
 {{- else -}}
 <p>{{ $front.Params.offSeason }}</p>
 {{- end -}}

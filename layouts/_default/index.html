@@ -10,24 +10,35 @@
 
   {{ $lessons := partial "upcomingLessons.html" . }}
   <!-- button and facts are edited in content/etusivu.md, prices come from data/prices.json -->
+  {{ $season := partial "season.html" . }}
   {{ with .Params.signup }}
-  {{ $prices := slice }}
-  {{ range site.Data.prices }}{{ range . }}{{ range findRE `[1-9][0-9]*` .price 1 }}{{ $prices = $prices | append (int .) }}{{ end }}{{ end }}{{ end }}
-  {{ $prices = sort $prices }}
+  {{ $late := eq $season.phase "late" }}
   <div class="signup">
     <ul class="signup-facts">
-      {{ range .facts }}
+      {{ range cond $late .late.facts .facts }}
       <li>{{ . }}</li>
       {{ end }}
-      {{ if $prices }}
-      <li>Koko kausi <a href="{{ relref $ "/kurssi/hinnasto-ja-maksaminen.md" }}">{{ index $prices 0 }}–{{ index (last 1 $prices) 0 }} €</a></li>
+      {{ $groups := slice }}
+      {{ range slice (slice "opiskelija" "opiskelijat") (slice "osakuntalainen" "osakuntalaiset") (slice "muut" "muut") }}
+        {{ $label := index . 1 }}
+        {{ $prices := slice }}
+        {{ range index site.Data.prices (index . 0) }}{{ range findRE `[1-9][0-9]*` .price 1 }}{{ $prices = $prices | append (int .) }}{{ end }}{{ end }}
+        {{ with sort $prices }}
+          {{ $min := index . 0 }}{{ $max := index (last 1 .) 0 }}
+          {{ $groups = $groups | append (printf "%s %s €" $label (cond (eq $min $max) (string $min) (printf "%d–%d" $min $max))) }}
+        {{ end }}
+      {{ end }}
+      {{ with $groups }}
+      <li>Koko kausi: <a href="{{ relref $ "/kurssi/hinnasto-ja-maksaminen.md" }}">{{ delimit . ", " }}</a></li>
       {{ end }}
     </ul>
     <div class="signup-actions">
-      {{ if $lessons }}
+      {{ if $late }}
+      <a class="signup-button" href="/kurssi/ilmoittautuminen/#kesken-kauden">{{ .late.button }}</a>
+      {{ else if eq $season.phase "open" }}
       <a class="signup-button" href="{{ site.Params.links.signin }}">{{ .button }}</a>
       {{ end }}
-      <a href="/kurssi/">Mikä kurssi sopii minulle?</a>
+      <a href="#mika-kurssi">Mikä kurssi sopii minulle?</a>
     </div>
   </div>
   {{ end }}
@@ -88,6 +99,24 @@
       {{ end }}
     </div>
 
+    <section class="side-panels">
+    <div id="mika-kurssi">
+      <!-- edited in content/etusivu.md -->
+      <h2>Mikä kurssi sopii minulle?</h2>
+      <ul class="course-guide">
+        {{ range .Params.courseGuide }}
+        <li>{{ .who }}: <a href="{{ relref $ .page }}">{{ .course }}</a>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+          {{ if .showDances }}
+          {{ $dances := slice }}
+          {{ range $season.lessons }}{{ if ne .alkeet "kertaus" }}{{ $dances = $dances | append .alkeet }}{{ end }}{{ end }}
+          {{ with uniq $dances }}<p>Tällä kaudella opit: {{ delimit . ", " " ja " }}.</p>{{ end }}
+          {{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+
     <div>
       <h2>Tapahtumat</h2>
 
@@ -118,6 +147,7 @@
       {{ end }}
       <p><a href="/tapahtuma">Katso kaikki tapahtumat</a></p>
     </div>
+    </section>
   </div>
 </div>
 

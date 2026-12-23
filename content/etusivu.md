@@ -10,6 +10,25 @@ signup:
   facts:
   - Tule yksin tai parin kanssa
   - Kaksi ensimmäistä kertaa ilmaiseksi
+  # Näytetään automaattisesti kauden toisen tunnin jälkeen
+  late:
+    button: Kysy paikkaa kesken kauden
+    facts:
+    - Tule yksin tai parin kanssa
+    - Yksi ilmainen kokeilukerta
+# "Mikä kurssi sopii minulle?" -laatikko. showDances näyttää alkeiskurssin lajit tiedostosta data/courses.json
+courseGuide:
+- who: En ole tanssinut ennen
+  course: Alkeet
+  page: /kurssi/kausi/alkeet.md
+  showDances: true
+- who: Olen käynyt alkeet tai tanssinut muualla
+  course: Alkeisjatko
+  page: /kurssi/kausi/alkeisjatko.md
+  note: Kaksi ryhmää, joissa on eri lajit.
+- who: Perusteet ovat jo hallussa
+  course: Jatko
+  page: /kurssi/kausi/jatkokurssi.md
 # Näytetään automaattisesti, kun data/courses.json-tiedostossa ei ole enää tulevia tunteja
 offSeason: Kausi on päättynyt. Seuraavan kauden kurssit julkaistaan näillä sivuilla.
 ---
@@ -28,7 +47,7 @@ Kurssit kestävät lukukauden, ja opetuskertoja on 14.
 {{< twoColumnImage imgPlacement="left" height="400" src="minttu-ilmari.jpg" alt="Hymyilevä tanssipari tanssilattialla" >}}
 ## Monta lajia, monta tunnelmaa
 
-Opit yleisimmät lajit, joita suomalaisilla tanssilavoilla tanssitaan. Niillä pärjäät myös häissä ja opiskelijabileissä. Tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta ja bachatassa herkkyyttä. Varmasti jokaiselle löytyy oma suosikki!
+Kursseillamme opit yleisimmät lajit, joita suomalaisilla tanssilavoilla tanssitaan. Alkeissa aloitetaan muutamasta lajista, ja myöhemmillä kursseilla niitä tulee lisää. Niillä pärjäät myös häissä ja opiskelijabileissä. Tangossa on draamaa, fuskussa leikillisyyttä, buggissa vauhtia, valssissa arvokkuutta ja bachatassa herkkyyttä. Varmasti jokaiselle löytyy oma suosikki!
 
 Viikoittaisten kurssien lisäksi järjestämme tanssibileitä, tiiviskursseja ja ekskursioita. Kurssilaisena pääset myös Hämäläis-Osakunnan tanssikerhon tanssibileisiin.
 

@@ -3,13 +3,14 @@
   {{ if eq .Section "kurssi" }}
 
   <div class="list">
-    {{ range index .Site.Taxonomies.subdirectories "kurssi_yleista" }}
+    <h1>Kurssitarjonta</h1>
+    {{ range index .Site.Taxonomies.subdirectories "kurssi_kausi" }}
       <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
       <p>{{ .Description }}</p>
     {{ end }}
 
-    <h1>Kurssitarjonta</h1>
-    {{ range index .Site.Taxonomies.subdirectories "kurssi_kausi" }}
+    <h1>Käytännön tietoa</h1>
+    {{ range index .Site.Taxonomies.subdirectories "kurssi_yleista" }}
       <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
       <p>{{ .Description }}</p>
     {{ end }}

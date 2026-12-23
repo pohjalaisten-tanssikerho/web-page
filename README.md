@@ -77,6 +77,8 @@ Ilmoittautumislinkki päivitetään tiedostoon [config/_default/params.yaml](htt
 
 Laatikon painikkeen teksti (`button`) ja lyhyet faktat (`facts`) ovat tiedoston [content/etusivu.md](https://github.com/pohjalaisten-tanssikerho/web-page/blob/master/content/etusivu.md) alussa kentässä `signup`. Vaihda painikkeen tekstiin oikea kausi samalla, kun päivität ilmoittautumislinkin. Hinnat tulevat automaattisesti tiedostosta `data/prices.json` ja kurssien kellonajat tiedostosta `data/coursesMeta.json`.
 
+Kauden toisen tunnin jälkeen painike vaihtuu automaattisesti kentän `signup.late` tekstiin ja vie sähköposti-ilmoittautumisen ohjeisiin. ”Mikä kurssi sopii minulle?” -laatikon tekstit ovat kentässä `courseGuide`.
+
 Kun tiedostossa `data/courses.json` ei ole enää tulevia tunteja, ilmoittautumispainike piiloutuu ja sen tilalla näytetään kentän `offSeason` teksti (tiedostossa `content/etusivu.md`). Painike palaa, kun uuden kauden tunnit lisätään. Kauden nimi (esimerkiksi ”Kevät 2027”) päätellään seuraavan tunnin päivämäärästä.
 
 #### Hallitussivun päivittäminen
