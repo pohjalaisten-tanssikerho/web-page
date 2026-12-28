@@ -15,44 +15,12 @@ nav {
   .right {
     text-align: right;
   }
-  .hide {
-    display: none;
-    @media only screen and (max-width: $header-snap) {
-      display: block;
-    }
-  }
   .material-icons.md-48 {
     font-size: 48px;
     height: 48px;
     width: 48px;
   }
   ul {
-    @media only screen and (max-width: $header-snap) {
-      &.visible {
-        opacity: 100%;
-        width: 175px;
-        visibility: visible;
-        transition: all .4s ease-out;
-      }
-      &.visible > li * {
-        visibility: visible;
-      }
-      flex-direction: column;
-      position: absolute;
-      background-color: $nightblue;
-      margin: 8px 0 4px 0px;
-      padding: 1em;
-      opacity: 0;
-      border: 3px solid $tintblue;
-      border-top: none;
-      border-left: none;
-      width: 100px;
-      visibility: hidden;
-      transition: all .2s linear;
-      .logo-bullet {
-        display: none;
-      }
-    }
     display: flex;
     list-style-type: none;
     justify-content: space-between;
@@ -60,12 +28,7 @@ nav {
     li {
       font-size: 14px;
       position: relative;
-      @media only screen and (max-width: $header-snap) {
-        visibility: hidden;
-        font-size: 14px;
-        margin-top: .3em;
-      }
-      &:hover ul {
+      &:hover ul, &:focus-within ul {
         visibility: visible;
         opacity: 1;
       }
@@ -94,14 +57,6 @@ nav {
       }
     }
     ul {
-      @media only screen and (max-width: $header-snap) {
-        display: block;
-        position: relative;
-        background: none;
-        padding: 0 0 0 4px;
-        opacity: 1;
-        border: 0;
-      }
       visibility: hidden;
       display: block;
       opacity: 0;
@@ -114,11 +69,6 @@ nav {
       font-size: 14px;
       transition: visibility 0.3s, opacity 0.3s linear;
       li {
-        @media only screen and (max-width: $header-snap) {
-          border-bottom-style: none;
-          margin: 0;
-          visibility: hidden;
-        }
         font-size: 14px;
         margin-bottom: .3em;
         color: #f9f9f9;
@@ -128,32 +78,6 @@ nav {
           color: $orange;
         }
       }
-    }
-  }
-  .mobile-header {
-    height: 40px;
-    .logo-bullet {
-      width: 24px;
-      height: 24px;
-      position: absolute;
-      background-color: $tintblue;
-      transform: scaleX(0.7) rotate(45deg);
-      left: 1em;
-      top: 15px;
-      z-index: 1;
-      transition: .2s;
-    }
-    .highlight {
-      background-color: $orange;
-    }
-    .mobile-menu {
-      position: absolute;
-      left: 3.2em;
-      top: 19px;
-      text-transform: uppercase;
-    }
-    a:all {
-      color: $white;
     }
   }
   .logo-bullet {
@@ -168,5 +92,79 @@ nav {
   }
   a.blue-link {
     color: $neonblue;
+  }
+  .menu-toggle {
+    display: none;
+  }
+  @media only screen and (max-width: $header-snap) {
+    position: relative;
+    .left, .right {
+      display: none;
+    }
+    .menu-toggle {
+      display: block;
+      position: relative;
+      height: 48px;
+      padding: 0 16px 0 52px;
+      border: 0;
+      background: none;
+      color: $white;
+      font: inherit;
+      text-transform: uppercase;
+      cursor: pointer;
+      .logo-bullet {
+        width: 24px;
+        height: 24px;
+        left: 16px;
+        top: 12px;
+        z-index: 0;
+        transition: background-color .2s;
+      }
+      &[aria-expanded="true"] .logo-bullet {
+        background-color: $orange;
+      }
+    }
+    #main-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      box-sizing: border-box;
+      width: 300px;
+      max-width: 100%;
+      max-height: calc(100vh - 54px);
+      overflow-y: auto;
+      margin: 0;
+      padding: 8px 16px 16px 16px;
+      background-color: $nightblue;
+      border: 3px solid $tintblue;
+      border-top: none;
+      border-left: none;
+      &.visible {
+        display: block;
+      }
+      .logo-bullet {
+        display: none;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      a.blue-link {
+        display: inline;
+      }
+      ul {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        padding: 0 0 8px 16px;
+        border: 0;
+        transition: none;
+      }
+      ul li {
+        margin: 0;
+      }
+    }
   }
 }

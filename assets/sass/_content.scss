@@ -62,6 +62,26 @@
   table {
     margin: 30px auto;
   }
+  .signup-button {
+    display: inline-block;
+    box-sizing: border-box;
+    padding: 12px 24px;
+    border-radius: 4px;
+    background-color: $orange;
+    color: $nightblue;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: none;
+    &:hover {
+      background-color: $white;
+      color: $nightblue;
+    }
+  }
+  .signup-button:focus-visible, .signup a:focus-visible {
+    outline: 3px solid $white;
+    outline-offset: 3px;
+  }
   .jumbotron {
     background-image: url("/img/picture/hanne-ilmari.jpg");
     background-size: cover;
@@ -71,6 +91,17 @@
     @media only screen and (max-width: 780px) {
       margin-bottom: 1em;
       padding-bottom: 0;
+      // photo as a band behind the top, fading out before the introduction
+      --photo: clamp(140px, 26vw, 200px);
+      background: linear-gradient(rgba(2, 33, 64, 0) calc(var(--photo) - 40px), $nightblue calc(var(--photo) + 90px)), url("/img/picture/hanne-ilmari.jpg") 92% -30px / unquote("max(100%, 570px)") auto no-repeat $nightblue;
+      .main-header {
+        padding-top: var(--photo);
+        font-size: clamp(27px, 8.4vw, 45px);
+        line-height: 1.25;
+      }
+      .wide-content {
+        margin-left: 0;
+      }
     }
     .blue-background {
       background-color: #022140cc;
@@ -94,32 +125,72 @@
       text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
     }
   }
+  .signup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    box-sizing: border-box;
+    max-width: 844px;
+    margin: 20px auto 24px auto;
+    padding: 16px;
+    background-color: #022140cc;
+    border: 2px solid $lightblue;
+    border-radius: 4px;
+    a:not(.signup-button) {
+      color: lighten($neonblue, 12%);
+      text-shadow: none;
+      &:hover {
+        color: $orange;
+      }
+    }
+    .signup-facts {
+      flex: 1 1 320px;
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+    .signup-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      a:not(.signup-button) {
+        padding: 10px 0;
+      }
+    }
+    @media only screen and (max-width: 780px) {
+      .signup-actions, .signup-button {
+        width: 100%;
+      }
+    }
+  }
   $section-width: 748px;
   $section-height-padding: 16px;
   section.desktop {
     display: none;
     @media only screen and (min-width: 768px) {
-      display: block;
+      display: flex;
     }
     width: $section-width;
     margin: 0 auto;
     border: 2px solid $lightblue;
     border-radius: 4px;
-    overflow: auto;
+    overflow: hidden;
     margin-bottom: 36px;
     p {
       padding-top: 0;
     }
     .content {
       width: ($section-width / 2 - 1px);
-      display: block;
-      float: left;
       padding: $section-height-padding 0;
       background: $opacity-half;
     }
     .image {
       background-size: cover;
-      float: left;
+      background-position: top;
       width: 373px;
     }
   }
@@ -160,9 +231,28 @@
       border: solid 3px $lightblue;
     }
   }
+  // dark logo shown as white on the dark background
+  .light-logo img {
+    filter: brightness(0) invert(1);
+  }
   .logo {
     display: inline-block;
     margin: 1.6em 1em;
+    @media only screen and (max-width: 780px) {
+      box-sizing: border-box;
+      width: 30%;
+      margin: 1em 0;
+      padding: 0 6px;
+      vertical-align: top;
+      img {
+        width: 100%;
+        height: auto;
+      }
+      h4, p {
+        padding: 0;
+        font-size: 13px;
+      }
+    }
   }
   .date-event {
     font-size: 23px;
@@ -176,8 +266,9 @@
   }
   .vertical-text {
     writing-mode: vertical-rl;
-    text-orientation: upright;
-    font-size: 11px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .08em;
     white-space: nowrap;
   }
   .list {
@@ -456,6 +547,25 @@
   .course-slot {
     font-weight: 600;
   }
+  th a {
+    color: lighten($neonblue, 12%);
+    text-shadow: none;
+    &:hover {
+      color: $orange;
+    }
+  }
+  .course-slot {
+    @media only screen and (min-width: 781px) {
+      padding: 4px 8px;
+    }
+  }
+  .break-week {
+    background-color: rgba(233, 243, 255, .16);
+  }
+  .course-time {
+    display: block;
+    white-space: nowrap;
+  }
   .teacher-label {
     display: block;
     font-size: 11px;
@@ -472,7 +582,17 @@
   th:not(:first-child) {
     min-width: 110px;
     @media only screen and (max-width: 480px) {
-        min-width: 95px;
+      min-width: 0;
+    }
+  }
+}
+
+// all four groups side by side, must fit a 320px wide phone
+.course-table-all {
+  @media only screen and (max-width: 480px) {
+    tr th, tr td {
+      padding: 4px 3px;
+      font-size: 12px;
     }
   }
 }
@@ -548,6 +668,23 @@
     font-size: 14px;
   }
   align-items: center;
+}
+
+.side-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  @media only screen and (max-width: 780px) {
+    gap: 0;
+    width: 100%;
+  }
+  .course-guide {
+    font-size: 15px;
+    p {
+      margin: 0;
+      padding: 4px 0 0 0;
+    }
+  }
 }
 
 .wide-content{

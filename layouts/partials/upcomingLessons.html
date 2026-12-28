@@ -1,0 +1,2 @@
+{{- /* upcoming lessons from data/courses.json, soonest first; empty when the season is over */ -}}
+{{ return (sort (where site.Data.courses.courses "date" "ge" (now.Format "2006-01-02")) "date" "asc") }}

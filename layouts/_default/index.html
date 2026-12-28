@@ -8,6 +8,41 @@
   <h1 class="main-header">{{ .Title }}</h1>
   <p class="main-description"><em>{{ .Description }}</em></p>
 
+  {{ $lessons := partial "upcomingLessons.html" . }}
+  <!-- button and facts are edited in content/etusivu.md, prices come from data/prices.json -->
+  {{ $season := partial "season.html" . }}
+  {{ with .Params.signup }}
+  {{ $late := eq $season.phase "late" }}
+  <div class="signup">
+    <ul class="signup-facts">
+      {{ range cond $late .late.facts .facts }}
+      <li>{{ . }}</li>
+      {{ end }}
+      {{ $groups := slice }}
+      {{ range slice (slice "opiskelija" "opiskelijat") (slice "osakuntalainen" "osakuntalaiset") (slice "muut" "muut") }}
+        {{ $label := index . 1 }}
+        {{ $prices := slice }}
+        {{ range index site.Data.prices (index . 0) }}{{ range findRE `[1-9][0-9]*` .price 1 }}{{ $prices = $prices | append (int .) }}{{ end }}{{ end }}
+        {{ with sort $prices }}
+          {{ $min := index . 0 }}{{ $max := index (last 1 .) 0 }}
+          {{ $groups = $groups | append (printf "%s %s €" $label (cond (eq $min $max) (string $min) (printf "%d–%d" $min $max))) }}
+        {{ end }}
+      {{ end }}
+      {{ with $groups }}
+      <li>Koko kausi: <a href="{{ relref $ "/kurssi/hinnasto-ja-maksaminen.md" }}">{{ delimit . ", " }}</a></li>
+      {{ end }}
+    </ul>
+    <div class="signup-actions">
+      {{ if $late }}
+      <a class="signup-button" href="/kurssi/ilmoittautuminen/#kesken-kauden">{{ .late.button }}</a>
+      {{ else if eq $season.phase "open" }}
+      <a class="signup-button" href="{{ site.Params.links.signin }}">{{ .button }}</a>
+      {{ end }}
+      <a href="#mika-kurssi">Mikä kurssi sopii minulle?</a>
+    </div>
+  </div>
+  {{ end }}
+
   {{ with .Site.GetPage "/tiedote.md" }}
   <div class="wide-width">
     <div class="announcement blue-background">
@@ -18,81 +53,68 @@
 
   <div class="wide-content frontpage">
 
-    {{ $courses := index .Site.Data.courses "courses" }}
-    {{ $firstThree := first 3 (sort (where $courses "date" "ge" (now.Format "2006-01-02")) "date" "asec") }}
+    {{ $firstThree := first 3 $lessons }}
     <div id="nextThreeCourses">
-      <h2>Kevät 2027, seuraavat tunnit</h2>
-
-      <!-- <script src="https://cdn.jsdelivr.net/npm/moment@2/moment.min.js"></script> -->
-      <!-- <script src="https://apis.google.com/js/api.js"></script> -->
-      <!-- {{ $firstThreeCourses := resources.Get "/js/firstThreeCourses.js" }} -->
-      <!-- <script src="{{ $firstThreeCourses.Permalink }}"></script> -->
-
       {{ if eq ($firstThree | len) 0 }}
-      <p>
-        POTin kausikurssit jatkuvat jälleen tammikuussa tiistaisin 💃🕺
-        Kurssit järjestetään 19.1.-4.5.2027. Kaikilla kursseilla on kiertävä parinvaihto eli et tarvitse omaa paria, mutta voit ilmoittautua kurssille myös oman parisi kanssa (pitäkää huolta, että ilmoittaudutte samalla kurssille ajoissa, ettei teistä toinen joudu jonopaikalle).
-        Alkeisjatkokurssi on ollut niin suosittu, että nyt järjestämme kaksi opetusryhmää. Kurssien sisältö on keskenään sama. Jos käyt samanaikaisesti kahta eri tasoista kurssia, ota se huomioon alkeisjatkokurssin kellonajan valinnassa.
-      </p>
-      <!-- <p>Kurssien suunnittelu käynnissä, lisätietoa tulossa.</p> -->
-      <!-- <p>Kurssien alkamisajankohdan muistutuksen voi tilata sähköpostiin. Sähköpostia käytetään vain tähän tarkoitukseen, ja muistutuksen jälkeen sähköpostiosoite poistetaan järjestelmästä pysyvästi.</p> -->
+      <!-- offSeason is edited in content/etusivu.md -->
+      <h2>Kausikurssit</h2>
+      <p>{{ .Params.offSeason }}</p>
       {{ else }}
+      {{ $start := time (index $firstThree 0).date }}
+      <h2>{{ cond (lt (int $start.Month) 8) "Kevät" "Syksy" }} {{ $start.Year }}, seuraavat tunnit</h2>
+      <p>Tiistaisin Ostrobotnia-talossa, {{ site.Params.address }}</p>
       <p class="course-teacher-legend">Opettajat: <span class="teacher-chip teacher-kimmo">Kimmo &amp; Liza</span> <span class="teacher-chip teacher-tc">Timo &amp; Carola</span></p>
+      {{ $rows := slice
+        (dict "key" "alkeet" "page" "/kurssi/kausi/alkeet.md")
+        (dict "key" "alkeisjatko1" "page" "/kurssi/kausi/alkeisjatko.md")
+        (dict "key" "alkeisjatko2" "page" "/kurssi/kausi/alkeisjatko.md")
+        (dict "key" "jatko" "page" "/kurssi/kausi/jatkokurssi.md")
+      }}
       <table class="course-table">
         <tr>
-          <th></th>
+          <td></td>
           {{ range $firstThree }}
           {{ $t := time .date }}
-          <th class="date-courses">{{ $t.Day }}.{{ printf "%d" $t.Month }}.</th>
+          <th scope="col" class="date-courses">{{ $t.Day }}.{{ printf "%d" $t.Month }}.</th>
           {{ end }}
         </tr>
-        <!-- <tr> -->
-        <!--   <th>Alkeet -->
-        <!--   {{ range $firstThree }} -->
-        <!--   {{ if eq .message "" }} -->
-        <!--   <td class="trigger">{{ .alkeetOma }}</td> -->
-        <!--   {{ else }} -->
-        <!--   <td rowspan="4" class="trigger"><span class="vertical-text">{{ .message | upper }}</span></td> -->
-        <!--   {{ end }} -->
-        <!--   {{ end }} -->
-        <!-- </tr> -->
+        {{ range $i, $row := $rows }}
+        <!-- course names and times come from data/coursesMeta.json -->
+        {{ $meta := index (index site.Data.coursesMeta $row.key) 0 }}
         <tr>
-          <th>Alkeet </th>
+          <th scope="row"><a href="{{ relref $ $row.page }}">{{ $meta.name }}</a><span class="course-time">{{ replace $meta.start ":" "." }}–{{ replace $meta.end ":" "." }}</span></th>
           {{ range $firstThree }}
           {{ if eq .message "" }}
-          <td class="trigger course-slot {{ if in .alkeetTeacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeetTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeet }}<span class="teacher-label">{{ .alkeetTeacher }}</span></td>
-          {{ else }}
-          <td rowspan="4" class="trigger"><span class="vertical-text">{{ .message | upper }}</span></td>
+          {{ $teacher := index . (printf "%sTeacher" $row.key) }}
+          <td class="course-slot {{ if in $teacher "Kimmo" }}teacher-kimmo{{ else if eq $teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ index . $row.key }}<span class="teacher-label">{{ $teacher }}</span></td>
+          {{ else if eq $i 0 }}
+          <td class="break-week" rowspan="{{ len $rows }}"><span class="vertical-text">{{ .message }}</span></td>
           {{ end }}
           {{ end }}
         </tr>
-        <tr>
-          <th>Alkeisjatko (17.15-19.00)</th>
-          {{ range $firstThree }}
-          {{ if eq .message "" }}
-          <td class="course-slot {{ if in .alkeisjatko1Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko1Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko1 }}<span class="teacher-label">{{ .alkeisjatko1Teacher }}</span></td>
-          {{ end }}
-          {{ end }}
-        </tr>
-        <tr>
-          <th>Alkeisjatko (19.15-21.00)</th>
-          {{ range $firstThree }}
-          {{ if eq .message "" }}
-          <td class="course-slot {{ if in .alkeisjatko2Teacher "Kimmo" }}teacher-kimmo{{ else if eq .alkeisjatko2Teacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .alkeisjatko2 }}<span class="teacher-label">{{ .alkeisjatko2Teacher }}</span></td>
-          {{ end }}
-          {{ end }}
-        </tr>
-        <tr>
-          <th>Jatko</th>
-          {{ range $firstThree }}
-          {{ if eq .message "" }}
-          <td class="course-slot {{ if in .jatkoTeacher "Kimmo" }}teacher-kimmo{{ else if eq .jatkoTeacher "Timo & Carola" }}teacher-tc{{ end }}">{{ .jatko }}<span class="teacher-label">{{ .jatkoTeacher }}</span></td>
-          {{ end }}
-          {{ end }}
-        </tr>
+        {{ end }}
       </table>
-      <p>Blogista löytyy <a href="{{ ref . `blogi/tanssilajit.md` }}">lyhyet esittely kustakin lajeista</a>.</p>
+      <p><a href="{{ relref $ "/kurssi/kurssiaikataulut-ja-lajit.md" }}">Katso koko kauden aikataulu</a></p>
+      <p>Blogista löytyy <a href="{{ ref . `blogi/tanssilajit.md` }}">lyhyt esittely kustakin lajista</a>.</p>
       {{ end }}
+    </div>
+
+    <section class="side-panels">
+    <div id="mika-kurssi">
+      <!-- edited in content/etusivu.md -->
+      <h2>Mikä kurssi sopii minulle?</h2>
+      <ul class="course-guide">
+        {{ range .Params.courseGuide }}
+        <li>{{ .who }}: <a href="{{ relref $ .page }}">{{ .course }}</a>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+          {{ if .showDances }}
+          {{ $dances := slice }}
+          {{ range $season.lessons }}{{ if ne .alkeet "kertaus" }}{{ $dances = $dances | append .alkeet }}{{ end }}{{ end }}
+          {{ with uniq $dances }}<p>Tällä kaudella opit: {{ delimit . ", " " ja " }}.</p>{{ end }}
+          {{ end }}
+        </li>
+        {{ end }}
+      </ul>
     </div>
 
     <div>
@@ -102,14 +124,14 @@
       {{ $eventsCollection := where .Site.RegularPages "Section" "tapahtuma" }}
       {{ $currentDateString := now | time.Format "2006-01-02" }}
       {{ $currentDateFormatted := time.AsTime $currentDateString }}
-      {{ $upcoming := where $eventsCollection "Date" "ge" $currentDateFormatted }}
+      {{ $upcoming := sort (where $eventsCollection "Date" "ge" $currentDateFormatted) "Date" "asc" }}
       <!-- pinned: true in an event's front matter keeps it on the front page even after its date -->
       {{ $pinned := where $eventsCollection "Params.pinned" true }}
-      {{ $events := union $pinned $upcoming | last 4 }}
+      {{ $events := union $pinned $upcoming | first 4 }}
       <!-- you can use printf "%#v" $someVar to debug your variables -->
 
       {{ if eq ($events | len) 0 }}
-      <!-- <p>Tapahtumat jatkuvat tammikuussa!</p> -->
+      <p>Ei tulevia tapahtumia tällä hetkellä.</p>
       {{ else }}
       <ul>
         <!-- Sort both by clock and by date -->
@@ -125,6 +147,7 @@
       {{ end }}
       <p><a href="/tapahtuma">Katso kaikki tapahtumat</a></p>
     </div>
+    </section>
   </div>
 </div>
 
